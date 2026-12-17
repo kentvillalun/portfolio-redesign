@@ -34,6 +34,38 @@
   }
 }
 
+.light {
+  --bg: #f5f5f5;
+  --surface: #e2e2e4;
+  --media: #e4e4e6;
+  --line: #d6d6da;
+  --line-soft: #e9e9ec;
+  --text: #1d1d1f;
+  --muted: #6e6e73;
+  --btn-from: #1b1b1e;
+  --btn-to: #000000;
+  --btn-text: #ffffff;
+  --btn-border: rgb(255 255 255 / 0.1);
+  --btn-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.22), 0 10px 15px -3px rgb(0 0 0 / 0.1),
+    0 4px 6px -4px rgb(0 0 0 / 0.1);
+}
+
+.dark {
+  --bg: #0c0c0f;
+  --surface: #1a1a20;
+  --media: #1c1c22;
+  --line: #2a2a30;
+  --line-soft: #1e1e24;
+  --text: #f4f4f5;
+  --muted: #8b8b94;
+  --btn-from: #ffffff;
+  --btn-to: #e1e1e5;
+  --btn-text: #0c0c0f;
+  --btn-border: rgb(255 255 255 / 0.25);
+  --btn-shadow: inset 0 1px 0 #ffffff, 0 4px 10px -2px rgb(0 0 0 / 0.45);
+}
+
 @theme inline {
   --color-bg: var(--bg);
   --color-surface: var(--surface);

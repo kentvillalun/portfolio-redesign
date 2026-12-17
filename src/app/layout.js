@@ -1,6 +1,7 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Sidebar } from "@/components/navigation/Sidebar";
+import { ThemeProvider } from "@/components/ThemeProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -23,15 +24,18 @@ export default function RootLayout({ children }) {
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col md:flex-row">
-        <aside className="hidden md:block sticky top-0 h-svh shrink-0">
-          <Sidebar />
-        </aside>
+        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+          <aside className="hidden md:block sticky top-0 h-svh shrink-0">
+            <Sidebar />
+          </aside>
 
-        <main className="flex-1">
-          <div className="mx-auto w-full max-w-2xl px-4">{children}</div>
-        </main>
+          <main className="flex-1">
+            <div className="mx-auto w-full max-w-2xl px-4">{children}</div>
+          </main>
+        </ThemeProvider>
       </body>
     </html>
   );

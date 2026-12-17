@@ -1,3 +1,5 @@
+"use client"
+
 import {
   PencilSimpleLineIcon,
   SquaresFourIcon,
@@ -8,9 +10,15 @@ import {
   GithubLogoIcon,
   EnvelopeSimpleIcon,
   MonitorIcon,
+  SunIcon,
+  MoonIcon,
   ArrowClockwiseIcon,
 } from "@phosphor-icons/react/ssr";
 import Link from "next/link";
+import { useTheme } from "next-themes";
+import { useEffect, useState } from "react";
+import { useThemeToggle } from "../ui/skiper-ui/skiper26";
+
 
 const about = { name: "Kent Villalun", role: "Full-Stack Developer" };
 
@@ -33,7 +41,30 @@ const contactLinks = [
 ];
 
 
+const themes = {
+  system: { label: "System", icon: MonitorIcon },
+  light: { label: "Light", icon: SunIcon },
+  dark: { label: "Dark", icon: MoonIcon },
+};
+
 export const Sidebar = () => {
+  const { theme } = useTheme()
+  const { setCrazyLightTheme, setCrazyDarkTheme, setCrazySystemTheme} = useThemeToggle({ variant: "circle", start: "bottom-left" })
+
+
+  const [mounted, setMounted] = useState(false)
+  useEffect(() => setMounted(true), [])
+
+  const current = themes[mounted ? theme : "system"] ?? themes.system
+
+  const handleToggleTheme = () => {
+    if (theme === "system") return setCrazyLightTheme()
+    if (theme === "light") return setCrazyDarkTheme()
+    if (theme === "dark") return setCrazySystemTheme()
+
+  }
+
+  console.log(theme)
   return (
     <div className="flex h-full w-60 flex-col justify-between gap-8 overflow-y-auto border-r border-line bg-bg px-5 py-6">
       <div>
@@ -86,12 +117,15 @@ export const Sidebar = () => {
         <button
           type="button"
           className="mt-2 flex w-full items-center gap-2.5 rounded-lg border border-line px-3 py-2 text-[13px] hover:bg-surface"
+          onClick={handleToggleTheme}
         >
-          <MonitorIcon size={16} />
+          <current.icon size={16} />
           <span className="text-muted">Theme</span>
-          <span className="font-medium">System</span>
+          <span className="font-medium">{current.label}</span>
           <ArrowClockwiseIcon size={14} className="ml-auto text-muted" />
         </button>
+
+      
       </div>
     </div>
   );
