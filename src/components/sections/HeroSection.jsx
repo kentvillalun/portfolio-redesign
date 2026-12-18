@@ -39,6 +39,7 @@ export const HeroSection = ({ id }) => {
                 alt="Kent halftone image"
                 fill
                 className="object-cover"
+                loading="eager"
               />
             }
             secondContent={
@@ -47,6 +48,7 @@ export const HeroSection = ({ id }) => {
                 alt="Kent halftone image"
                 fill
                 className="object-cover"
+                loading="eager"
               />
             }
             gridSize={55}
@@ -111,6 +113,7 @@ export const HeroSection = ({ id }) => {
             fill
             className="object-contain"
             alt="Ecoaid capture page"
+            loading="eager"
           />
         </div>
       </div>
