@@ -26,20 +26,21 @@ export const MobileHeader = () => {
   };
   return (
     <nav className="p-4 pb-0 fixed top-0 w-full bg-bg flex md:hidden flex-col">
-      <div className="w-full pb-4 border-b-2 border-line">
+      <div className="w-full pb-4 border-b border-line">
         <div className="flex flex-row items-center justify-between w-full">
           <h1 className="text-[15px] font-semibold">Kent Villalun</h1>
           <div className="flex flex-row gap-2">
             <button
               className="rounded-md border border-line p-2.5 hover:cursor-pointer"
               onClick={handleToggleTheme}
+              aria-label="Toggle theme"
             >
-              <current.icon size={16} />
+              <current.icon size={18} />
             </button>
 
             <button
               type="button"
-              aria-label="Open menu"
+              aria-label={isMenuOpen ? "Close menu" : "Open menu"}
               className="flex size-10 flex-col items-center justify-center gap-1 rounded-md border border-line hover:cursor-pointer"
               onClick={() => setIsMenuOpen((prev) => !prev)}
             >
@@ -80,15 +81,17 @@ export const MobileHeader = () => {
                 href={row.href}
                 className="flex items-center gap-2.5 rounded-md px-3 py-2 text-[14px] text-muted transition-colors duration-150 ease-out hover:text-text"
                 variants={item}
+                onClick={() => setIsMenuOpen(false)}
               >
                 <row.icon size={16} />
                 {row.label}
               </MotionLink>
             ))}
             <MotionLink
-              href={"#"}
+              href={"/about"}
               className="flex items-center gap-2.5 rounded-md px-3 py-2 text-[14px] text-muted transition-colors duration-150 ease-out hover:text-text"
               variants={item}
+              onClick={() => setIsMenuOpen(false)}
             >
               About me
             </MotionLink>
@@ -98,6 +101,7 @@ export const MobileHeader = () => {
               href="/resume.pdf"
               target="_blank"
               variants={item}
+              onClick={() => setIsMenuOpen(false)}
             >
               Resume
             </motion.a>
