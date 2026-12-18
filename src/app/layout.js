@@ -16,7 +16,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "Kent Villalun",
+  title: "Kent Villalun — Full-Stack Developer",
   description:
     "Full-stack developer building web apps meant to be used, not just submitted. See my projects and writings.",
 };
