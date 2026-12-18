@@ -2,6 +2,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Sidebar } from "@/components/navigation/Sidebar";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { MobileHeader } from "@/components/navigation/MobileHeader";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -31,6 +32,8 @@ export default function RootLayout({ children }) {
           <aside className="hidden md:block sticky top-0 h-svh shrink-0">
             <Sidebar />
           </aside>
+          <MobileHeader />
+
 
           <main className="flex-1">
             <div className="mx-auto w-full max-w-2xl px-4">{children}</div>
