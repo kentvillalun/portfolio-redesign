@@ -3,6 +3,7 @@ import "./globals.css";
 import { Sidebar } from "@/components/navigation/Sidebar";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { MobileHeader } from "@/components/navigation/MobileHeader";
+import DotBackground from "@/components/ui/DotBackground";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -34,9 +35,11 @@ export default function RootLayout({ children }) {
           </aside>
           <MobileHeader />
 
-
-          <main className="flex-1">
-            <div className="mx-auto w-full max-w-2xl px-4">{children}</div>
+          <main className="flex-1 relative isolate pt-18.5 md:pt-0">
+            <DotBackground />
+            <div className="mx-auto w-full lg:max-w-3xl md:max-w-2xl px-4">
+              {children}
+            </div>
           </main>
         </ThemeProvider>
       </body>

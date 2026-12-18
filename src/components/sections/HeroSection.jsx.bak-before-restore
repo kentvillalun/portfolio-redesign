@@ -1,0 +1,88 @@
+import Image from "next/image";
+import PixelTransition from "../PixelTransition";
+import {
+  LinkedinLogoIcon,
+  GithubLogoIcon,
+  EnvelopeSimpleIcon,
+  FileTextIcon,
+} from "@phosphor-icons/react/ssr";
+
+const links = [
+  {
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/kentvillalun/",
+    icon: LinkedinLogoIcon,
+  },
+  {
+    label: "GitHub",
+    href: "https://github.com/kentvillalun",
+    icon: GithubLogoIcon,
+  },
+  {
+    label: "Email",
+    href: "mailto:villalunkent03@gmail.com",
+    icon: EnvelopeSimpleIcon,
+  },
+  { label: "Resume", href: "/resume.pdf", icon: FileTextIcon },
+];
+
+export const HeroSection = ({ id }) => {
+  return (
+    <section
+      className="flex flex-col md:flex-row md:gap-10 gap-5 mt-16"
+      id={id}
+    >
+      <div className="max-w-50 max-h-50">
+        <PixelTransition
+          firstContent={
+            <Image
+              src={"/hero-halftone.webp"}
+              alt="Kent halftone image"
+              fill
+              className="object-cover"
+            />
+          }
+          secondContent={
+            <Image
+              src={"/hero-grayscale.webp"}
+              alt="Kent halftone image"
+              fill
+              className="object-cover"
+            />
+          }
+          gridSize={55}
+          pattern="random"
+          pixelColor="var(--bg)"
+        />
+      </div>
+      <div className="flex flex-col gap-5">
+        <h2 className="text-3xl font-medium">Kent Villalun</h2>
+        <p className="text-muted text-[15px]">
+          I'm a full-stack developer building web apps with React, Next.js and
+          Node. I plan before I code, keep it readable, and won't ship anything
+          I can't explain.
+        </p>
+        <div className="flex flex-row gap-2">
+          {links.map((link) => {
+            const isResume = link.label === "Resume";
+            return (
+              <a
+                key={link.label}
+                href={link.href}
+                aria-label={link.label}
+                className={`flex h-8 items-center justify-center gap-1.5 rounded-lg border border-line hover:bg-surface ${isResume ? "px-2.5" : "w-8"}`}
+                target="_blank"
+                download={isResume}
+              >
+                <link.icon size={16} />
+                {isResume && (
+                  <span className="text-[13px] font-medium">{link.label}</span>
+                )}
+              </a>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+};

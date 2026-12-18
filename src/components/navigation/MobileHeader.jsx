@@ -25,7 +25,7 @@ export const MobileHeader = () => {
     show: { opacity: 1, y: 0 },
   };
   return (
-    <nav className="p-4 pb-0 fixed top-0 w-full bg-bg flex md:hidden flex-col">
+    <nav className="p-4 pb-0 fixed top-0 w-full bg-bg flex md:hidden flex-col z-50">
       <div className="w-full pb-4 border-b border-line">
         <div className="flex flex-row items-center justify-between w-full">
           <h1 className="text-[15px] font-semibold">Kent Villalun</h1>
