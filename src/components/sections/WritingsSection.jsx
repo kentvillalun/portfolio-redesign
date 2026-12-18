@@ -80,7 +80,7 @@ export const WritingsSection = ({ id }) => {
               key={writing.id}
               className="flex flex-col gap-1 pb-4 border-b border-line-soft group"
             >
-              <div className="flex flex-col gap-1 md:flex-row-reverse items-center justify-between w-full">
+              <div className="flex flex-col gap-1 md:flex-row-reverse md:items-center justify-between w-full">
                 <p className="text-muted font-mono text-[12px] group-hover:text-text transition-all ease-in-out duration-200">
                   {formatDate(writing.date)} · {writing.readTime} min read
                 </p>

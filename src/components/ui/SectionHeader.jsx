@@ -8,15 +8,19 @@ export const SectionHeader = ({
   actionLabel = "View all",
 }) => {
   return (
-    <header className="flex items-end justify-between w-full pb-4 border-b border-line">
-      <div className="flex flex-col gap-1">
-        <h3 className="font-semibold text-[20px]">{sectionName}</h3>
-        <p className="text-muted text-[14px]">{subtitle}</p>
+    <header className="flex items-start justify-between w-full pb-4 border-b border-line gap-1 flex-col">
+      <h3 className="font-semibold text-[20px]">{sectionName}</h3>
+      <div className="flex flex-row items-center justify-between w-full">
+        <p className="text-muted text-[14px] max-w-62.5">{subtitle}</p>
+
+        <button
+          className="flex items-center gap-1 text-muted hover:text-text transition-all ease-in-out duration-150 hover:cursor-pointer"
+          onClick={action}
+        >
+          <div className="text-[13px]">{actionLabel}</div>
+          {useArrow && <ArrowRightIcon size={14} />}
+        </button>
       </div>
-      <button className="flex items-center gap-1 text-muted hover:text-text transition-all ease-in-out duration-150 hover:cursor-pointer" onClick={action}>
-        <div className="text-[13px]">{actionLabel}</div>
-        {useArrow && <ArrowRightIcon size={14} />}
-      </button>
     </header>
   );
 };
