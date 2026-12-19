@@ -1,0 +1,56 @@
+"use client";
+
+import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
+import { SectionHeader } from "../ui/SectionHeader";
+import Link from "next/link";
+
+const achievements = [
+  {
+    name: "Champion, 15th IT Skills Olympics",
+    description:
+      "IoT application development category, with the team behind Busina.",
+    date: "Nov 2026",
+    actionLabel: "See Busina",
+  },
+  {
+    name: "Dean's Lister",
+    description: "University of Northern Philippines, multiple academic years.",
+    date: "2023 — 2025",
+  },
+];
+
+export const AchievementsSection = ({ id }) => {
+  return (
+    <section className="flex flex-col" id={id}>
+      <SectionHeader
+        isAction={false}
+        sectionName={"Achievements"}
+        subtitle={"Small milestones along the way."}
+      />
+      <div className="flex flex-col">
+        {achievements.map((item) => (
+          <div
+            className="flex flex-col gap-1.5 pt-6 pb-4 border-b border-line-soft text-muted items-start w-full"
+            key={item.name}
+          >
+            <div className="flex items-center justify-between w-full">
+              <h4 className="font-medium text-[15px] text-text">
+                {item.name}
+              </h4>
+              <span className="font-mono  text-[12px]">{item.date}</span>
+            </div>
+            <p className="text-[14px]">{item.description}</p>
+            {item.actionLabel && (
+              <Link
+                className="text-[13px] md:text-muted text-text hover:text-text transition-colors items-center ease-out duration-200 flex flex-row gap-1 "
+                href={"#"}
+              >
+                {item.actionLabel} <ArrowRightIcon />
+              </Link>
+            )}
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+};
