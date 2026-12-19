@@ -11,7 +11,7 @@ export const SectionHeader = ({
   isExternal = false
 }) => {
   return (
-    <header className="flex items-start justify-between w-full pb-4 border-b border-line gap-1 flex-col">
+    <header data-intro className="flex items-start justify-between w-full pb-4 border-b border-line gap-1 flex-col">
       <h3 className="font-semibold text-[20px]">{sectionName}</h3>
       <div className="flex flex-row items-center justify-between w-full">
         <p

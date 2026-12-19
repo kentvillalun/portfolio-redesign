@@ -50,7 +50,7 @@ export const ContactSection = ({ id }) => {
   };
 
   return (
-    <section className="flex flex-col pt-30" id={id}>
+    <section className="flex flex-col pt-15" id={id}>
       <SectionHeader
         isAction={false}
         sectionName={"Contact"}
@@ -62,7 +62,7 @@ export const ContactSection = ({ id }) => {
             className="flex items-center gap-4 py-3.5 border-b border-line-soft w-full"
             key={row.label}
           >
-            <span className="w-28 shrink-0 font-mono text-[11px] uppercase text-muted">
+            <span className="w-25 md:w-40 shrink-0 font-mono text-[11px] uppercase text-muted">
               {row.label}
             </span>
             <p className="min-w-0 flex-1 wrap-break-word text-[15px] text-text">

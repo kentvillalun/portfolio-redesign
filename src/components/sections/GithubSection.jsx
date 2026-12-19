@@ -90,7 +90,7 @@ export const GithubSection = async ({ id }) => {
   );
 
   return (
-    <section id={id} className="flex flex-col pt-30">
+    <section id={id} className="flex flex-col pt-15">
       <SectionHeader
         sectionName={"GitHub"}
         subtitle={"Where the code lives, and how often I show up."}

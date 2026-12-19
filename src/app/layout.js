@@ -5,6 +5,7 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 import { MobileHeader } from "@/components/navigation/MobileHeader";
 import { Footer } from "@/components/navigation/Footer";
 import DotBackground from "@/components/ui/DotBackground";
+import PageIntro from "@/components/ui/PageIntro";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -15,6 +16,8 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
 });
+
+const introScript = `try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches){var r=document.documentElement;r.classList.add("intro-pending");setTimeout(function(){r.classList.remove("intro-pending")},4000)}}catch(e){}`;
 
 export const metadata = {
   title: "Kent Villalun — Full-Stack Developer",
@@ -29,7 +32,11 @@ export default function RootLayout({ children }) {
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased scroll-smooth`}
       suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: introScript }} />
+      </head>
       <body className="min-h-full flex flex-col md:flex-row">
+        <PageIntro />
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
           <aside className="hidden md:block sticky top-0 h-svh shrink-0">
             <Sidebar />

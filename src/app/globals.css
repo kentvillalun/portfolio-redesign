@@ -103,3 +103,52 @@ body,
     @apply focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--text);
   }
 }
+
+.intro-pending :is(header, aside, main) :is(h1, h2, h3, p, a, button, img),
+.intro-pending [data-intro] {
+  opacity: 0;
+}
+
+.intro-pending [data-intro-chrome] {
+  border-color: transparent;
+}
+
+.intro-run {
+  animation: intro 0.9s cubic-bezier(0.16, 1, 0.3, 1) var(--intro-delay, 0s)
+    backwards;
+}
+
+.intro-run[data-intro="fade"] {
+  animation-name: intro-fade;
+}
+
+.intro-chrome {
+  animation: intro-chrome 0.9s ease-out backwards;
+}
+
+@keyframes intro {
+  from {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(12px);
+  }
+}
+
+@keyframes intro-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes intro-chrome {
+  from {
+    border-color: transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-run,
+  .intro-chrome {
+    animation: none;
+  }
+}

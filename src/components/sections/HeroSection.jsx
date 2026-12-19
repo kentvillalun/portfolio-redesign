@@ -31,7 +31,7 @@ export const HeroSection = ({ id }) => {
   return (
     <section className="flex flex-col pt-32 md:pt-20 gap-7" id={id}>
       <div className="flex flex-col gap-5 md:gap-10 md:flex-row md:items-center">
-        <div className="max-w-50 max-h-50 hover:cursor-pointer">
+        <div data-intro className="max-w-50 max-h-50 hover:cursor-pointer">
           <PixelTransition
             firstContent={
               <Image
@@ -88,7 +88,7 @@ export const HeroSection = ({ id }) => {
         </div>
       </div>
       {/* Latest work */}
-      <div className="relative overflow-hidden grid grid-cols-3 w-full bg-linear-to-b from-[#14532D] to-[#092517] rounded-lg border border-white/10 group hover:-translate-y-1 transform transition-all ease-in-out duration-150 active:scale-95 hover:cursor-pointer h-auto">
+      <div data-intro className="relative overflow-hidden grid grid-cols-3 w-full bg-linear-to-b from-[#14532D] to-[#092517] rounded-lg border border-white/10 group hover:-translate-y-1 transform transition-all ease-in-out duration-150 active:scale-95 hover:cursor-pointer h-auto">
         <div className="py-3 px-4 flex flex-col gap-1 w-full md:col-span-2 col-span-3">
           <div className="flex items-center justify-between">
             <p className="uppercase font-mono text-[12px] text-[#A8C4B3]">

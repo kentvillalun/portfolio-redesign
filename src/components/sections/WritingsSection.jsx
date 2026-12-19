@@ -45,7 +45,7 @@ export const WritingsSection = ({ id }) => {
 
   return (
     <>
-      <section id={id} className="flex flex-col pt-30">
+      <section id={id} className="flex flex-col pt-15">
         <SectionHeader
           sectionName={"Writings"}
           subtitle={"What I figured out the hard way."}

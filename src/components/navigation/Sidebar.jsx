@@ -2,6 +2,7 @@
 
 import {
   ArrowClockwiseIcon,
+  ArrowUpRightIcon
 } from "@phosphor-icons/react/ssr";
 import Link from "next/link";
 import { useThemeCycle } from "@/hooks/useThemeCycle";
@@ -26,7 +27,7 @@ export const Sidebar = () => {
 
 
   return (
-    <div className="flex h-full w-60 flex-col justify-between gap-8 overflow-y-auto border-r border-line bg-bg px-5 py-6">
+    <div data-intro-chrome className="flex h-full w-60 flex-col justify-between gap-8 overflow-y-auto border-r border-line bg-bg px-5 py-6">
       <div>
         <Link className="text-[15px] font-semibold" href={"/#home"}>{about.name}</Link>
         <p className="text-[12px] text-muted">{about.role}</p>
@@ -67,19 +68,16 @@ export const Sidebar = () => {
         </a>
 
         <div className="flex justify-between text-[12px] font-medium">
-          {contactLinks.map((link, index) => (
+          {contactLinks.map((link, _) => (
             <div key={link.label} className="contents">
-              {index > 0 && (
-                <span aria-hidden="true" className="text-muted">
-                  ·
-                </span>
-              )}
+              
               <a
                 href={link.href}
-                className="underline-offset-[3px] hover:underline transition-all ease-in-out duration-150"
+                className="text-muted hover:text-text transition-all ease-out duration-200 flex flex-row gap-1 items-center"
                 target="_blank"
               >
                 {link.label}
+                <ArrowUpRightIcon size={14}/>
               </a>
             </div>
           ))}
