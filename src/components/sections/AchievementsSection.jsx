@@ -27,10 +27,10 @@ export const AchievementsSection = ({ id }) => {
         sectionName={"Achievements"}
         subtitle={"Small milestones along the way."}
       />
-      <div className="flex flex-col">
+      <div className="flex flex-col pt-2">
         {achievements.map((item) => (
           <div
-            className="flex flex-col gap-1.5 pt-6 pb-4 border-b border-line-soft text-muted items-start w-full"
+            className="flex flex-col gap-1.5  py-4 border-b border-line-soft text-muted items-start w-full"
             key={item.name}
           >
             <div className="flex items-center justify-between w-full">

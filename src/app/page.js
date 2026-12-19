@@ -1,4 +1,5 @@
 import { AchievementsSection } from "@/components/sections/AchievementsSection";
+import { ExperienceSection } from "@/components/sections/ExperienceSection";
 import { HeroSection } from "@/components/sections/HeroSection";
 import { ProjectsSection } from "@/components/sections/ProjectsSection";
 import { StacksSection } from "@/components/sections/StacksSection";
@@ -12,6 +13,7 @@ export default function Home() {
       <ProjectsSection id={"projects"} />
       <StacksSection id={"stack"} />
       <AchievementsSection id={"achievements"} />
+      <ExperienceSection id={"experience"} />
     </div>
   );
 }
