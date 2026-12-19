@@ -26,7 +26,7 @@ const experience = [
 
 export const ExperienceSection = ({ id }) => {
   return (
-    <section id={id} className="flex flex-col">
+    <section id={id} className="flex flex-col pt-30">
       <SectionHeader
         isAction={false}
         sectionName={"Experience"}

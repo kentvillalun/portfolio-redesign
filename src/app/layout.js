@@ -3,6 +3,7 @@ import "./globals.css";
 import { Sidebar } from "@/components/navigation/Sidebar";
 import { ThemeProvider } from "@/components/ThemeProvider";
 import { MobileHeader } from "@/components/navigation/MobileHeader";
+import { Footer } from "@/components/navigation/Footer";
 import DotBackground from "@/components/ui/DotBackground";
 
 const geistSans = Geist({
@@ -25,7 +26,7 @@ export default function RootLayout({ children }) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased scroll-smooth`}
       suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col md:flex-row">
@@ -39,6 +40,7 @@ export default function RootLayout({ children }) {
             <DotBackground />
             <div className="mx-auto w-full lg:max-w-3xl md:max-w-2xl px-4">
               {children}
+              <Footer />
             </div>
           </main>
         </ThemeProvider>

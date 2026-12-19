@@ -7,6 +7,7 @@ import Link from "next/link";
 import { useThemeCycle } from "@/hooks/useThemeCycle";
 import { homeItems } from "@/lib/navItems";
 
+
 const about = { name: "Kent Villalun", role: "Full-Stack Developer" };
 
 
@@ -22,10 +23,12 @@ export const Sidebar = () => {
     start: "bottom-left",
   });
 
+
+
   return (
     <div className="flex h-full w-60 flex-col justify-between gap-8 overflow-y-auto border-r border-line bg-bg px-5 py-6">
       <div>
-        <Link className="text-[15px] font-semibold" href={"#home"}>{about.name}</Link>
+        <Link className="text-[15px] font-semibold" href={"/#home"}>{about.name}</Link>
         <p className="text-[12px] text-muted">{about.role}</p>
 
         <nav aria-label="Main" className="mt-8 flex flex-col gap-1.5">

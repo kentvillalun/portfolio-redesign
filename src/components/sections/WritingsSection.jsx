@@ -45,11 +45,11 @@ export const WritingsSection = ({ id }) => {
 
   return (
     <>
-      <section id={id} className="flex flex-col">
+      <section id={id} className="flex flex-col pt-30">
         <SectionHeader
           sectionName={"Writings"}
           subtitle={"What I figured out the hard way."}
-          action={() => router.push("/writings")}
+          action={"/writings"}
         />
 
         <div className="flex flex-col">

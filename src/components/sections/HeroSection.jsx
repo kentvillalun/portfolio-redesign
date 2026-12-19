@@ -29,7 +29,7 @@ const links = [
 
 export const HeroSection = ({ id }) => {
   return (
-    <section className="flex flex-col mt-16 gap-7" id={id}>
+    <section className="flex flex-col pt-32 md:pt-16 gap-7" id={id}>
       <div className="flex flex-col gap-5 md:gap-10 md:flex-row md:items-center">
         <div className="max-w-50 max-h-50 hover:cursor-pointer">
           <PixelTransition

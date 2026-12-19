@@ -28,7 +28,7 @@ export const MobileHeader = () => {
     <nav className="p-4 pb-0 fixed top-0 w-full bg-bg flex md:hidden flex-col z-50">
       <div className="w-full pb-4 border-b border-line">
         <div className="flex flex-row items-center justify-between w-full">
-          <h1 className="text-[15px] font-semibold">Kent Villalun</h1>
+          <Link className="text-[15px] font-semibold" href={"/#home"}>Kent Villalun</Link>
           <div className="flex flex-row gap-2">
             <button
               className="rounded-md border border-line p-2.5 hover:cursor-pointer"
