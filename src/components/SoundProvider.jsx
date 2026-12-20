@@ -18,7 +18,7 @@ const HOVER_GAP_MS = 60;
 export const SoundContext = createContext();
 
 export const SoundProvider = ({ children }) => {
-  const [sound, setSound] = useState(true);
+  const [sound, setSound] = useState(false);
   const lastHoverAt = useRef(0);
 
   useEffect(() => {
