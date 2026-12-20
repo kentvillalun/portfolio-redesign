@@ -9,6 +9,7 @@ import {
 } from "@phosphor-icons/react/ssr";
 import Link from "next/link";
 import { homeItems } from "@/lib/navItems";
+import { useSound } from "@/hooks/useSound";
 
 const navLinks = [...homeItems, { label: "About me", href: "/about" }];
 
@@ -37,6 +38,7 @@ const links = [
 ];
 
 export const Footer = () => {
+  const { playPress, playHover } = useSound();
   return (
     <footer className="mt-20 flex flex-col gap-6 border-t border-line pt-6 pb-10 md:flex-row md:justify-between">
       <div className="flex flex-col gap-3 justify-between">
@@ -46,6 +48,8 @@ export const Footer = () => {
               key={item.label}
               href={item.href}
               className="text-[13px] text-muted hover:text-text transition-colors ease-out duration-150"
+              onPointerEnter={playHover}
+              onPointerDown={playPress}
             >
               {item.label}
             </Link>
@@ -67,6 +71,8 @@ export const Footer = () => {
               title={link.label}
               target="_blank"
               download={link.download}
+              onPointerEnter={playHover}
+              onPointerDown={playPress}
               className="flex h-8 w-8 items-center justify-center rounded-lg border border-line hover:bg-surface transition-colors ease-out duration-200 focus-visible:ring-2 focus-visible:ring-text"
             >
               <link.icon size={16} />
@@ -77,6 +83,8 @@ export const Footer = () => {
           type="button"
           className="flex items-center gap-1 text-[13px] text-muted hover:text-text transition-colors ease-out duration-150 hover:cursor-pointer"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+          onPointerEnter={playHover}
+          onPointerDown={playPress}
         >
           Back to top
           <ArrowUpIcon size={14} />

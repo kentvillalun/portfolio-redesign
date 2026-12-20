@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
 import { SectionHeader } from "../ui/SectionHeader";
+import { useSound } from "@/hooks/useSound";
 
 const EMAIL = "villalunkent03@gmail.com";
 
@@ -38,6 +39,7 @@ const rows = [
 
 export const ContactSection = ({ id }) => {
   const [copied, setCopied] = useState(false);
+  const { playHover, playPress } = useSound();
 
   const handleCopy = async () => {
     try {
@@ -69,7 +71,13 @@ export const ContactSection = ({ id }) => {
               {row.value}
             </p>
             {row.copy && (
-              <button type="button" className={actionClass} onClick={handleCopy}>
+              <button
+                type="button"
+                className={actionClass}
+                onClick={handleCopy}
+                onPointerEnter={playHover}
+                onPointerDown={playPress}
+              >
                 <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
               </button>
             )}
@@ -79,6 +87,8 @@ export const ContactSection = ({ id }) => {
                 href={row.href}
                 target="_blank"
                 download={row.download}
+                onPointerEnter={playHover}
+                onPointerDown={playPress}
               >
                 {row.actionLabel} <ArrowRightIcon />
               </a>

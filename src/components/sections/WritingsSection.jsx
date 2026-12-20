@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { SectionHeader } from "../ui/SectionHeader";
 import Image from "next/image";
 import { formatDate } from "@/lib/formatDate";
+import { useSound } from "@/hooks/useSound";
 
 const writings = [
   {
@@ -43,6 +44,8 @@ const [latest, ...rest] = sorted;
 export const WritingsSection = ({ id }) => {
   const router = useRouter();
 
+  const { playHover, playPress } = useSound();
+
   return (
     <>
       <section id={id} className="flex flex-col pt-25 md:pt-20">
@@ -53,7 +56,11 @@ export const WritingsSection = ({ id }) => {
         />
 
         <div className="flex flex-col">
-          <button className="flex flex-col gap-3 group pb-4 border-b border-line-soft transition hover:bg-surface/50 ease-out duration-200 pt-6 focus-visible:bg-surface/50">
+          <button
+            className="flex flex-col gap-3 group pb-4 border-b border-line-soft transition hover:bg-surface/50 ease-out duration-200 pt-6 focus-visible:bg-surface/50"
+            onPointerEnter={playHover}
+            onPointerDown={playPress}
+          >
             <div className="relative h-50 w-full border border-line overflow-hidden rounded-md">
               <Image
                 src={latest.photo}
@@ -66,10 +73,10 @@ export const WritingsSection = ({ id }) => {
               <p className="text-muted font-mono text-[12px] group-hover:text-text transition-all ease-in-out duration-200 group-focus-visible:text-text">
                 {formatDate(latest.date)} · {latest.readTime} min read
               </p>
-              <h3 className="font-medium text-[15px] text-text underline-offset-[3px] group-hover:underline transition-all ease-in-out duration-150 group-focus-visible:underline">
+              <h3 className="font-medium text-[15px] text-text underline-offset-[3px] group-hover:underline transition-all ease-in-out duration-150 group-focus-visible:underline text-start">
                 {latest.title}
               </h3>
-              <p className="text-muted text-[14px] group-hover:text-text transition-all ease-in-out duration-200 group-focus-visible:text-text">
+              <p className="text-muted text-[14px] group-hover:text-text transition-all ease-in-out duration-200 group-focus-visible:text-text text-start">
                 {latest.excerpt}
               </p>
             </div>
@@ -79,6 +86,8 @@ export const WritingsSection = ({ id }) => {
             <button
               key={writing.id}
               className="flex flex-col gap-1 py-4 border-b border-line-soft group items-start hover:bg-surface/50 focus-visible:bg-surface/50 transition-colors ease-out duration-200"
+              onPointerEnter={playHover}
+              onPointerDown={playPress}
             >
               <div className="flex flex-col gap-1 md:flex-row-reverse md:items-center justify-between w-full items-start">
                 <p className="text-muted font-mono text-[12px] group-hover:text-text transition-colors ease-out duration-200 text-nowrap group-focus-visible:text-text">

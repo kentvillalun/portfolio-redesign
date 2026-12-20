@@ -1,3 +1,5 @@
+"use client";
+
 import Image from "next/image";
 import PixelTransition from "../PixelTransition";
 import {
@@ -7,6 +9,7 @@ import {
   FileTextIcon,
   ArrowRightIcon,
 } from "@phosphor-icons/react/ssr";
+import { useSound } from "@/hooks/useSound";
 
 const links = [
   {
@@ -28,10 +31,16 @@ const links = [
 ];
 
 export const HeroSection = ({ id }) => {
+  const { playHover, playPress } = useSound();
   return (
     <section className="flex flex-col pt-32 md:pt-20 gap-7" id={id}>
       <div className="flex flex-col gap-5 md:gap-10 md:flex-row md:items-center">
-        <div data-intro className="max-w-50 max-h-50 hover:cursor-pointer">
+        <div
+          data-intro
+          className="max-w-50 max-h-50 hover:cursor-pointer"
+          onPointerEnter={playHover}
+          onPointerDown={playPress}
+        >
           <PixelTransition
             firstContent={
               <Image
@@ -74,6 +83,8 @@ export const HeroSection = ({ id }) => {
                   className={`flex h-8 items-center justify-center gap-1.5 rounded-lg border border-line hover:bg-surface ${isResume ? "px-2.5" : "w-8"}`}
                   target="_blank"
                   download={isResume}
+                  onPointerEnter={playHover}
+                  onPointerDown={playPress}
                 >
                   <link.icon size={16} />
                   {isResume && (
@@ -88,7 +99,12 @@ export const HeroSection = ({ id }) => {
         </div>
       </div>
       {/* Latest work */}
-      <div data-intro className="relative overflow-hidden grid grid-cols-3 w-full bg-linear-to-b from-[#14532D] to-[#092517] rounded-lg border border-white/10 group hover:-translate-y-1 transform transition-all ease-in-out duration-150 active:scale-95 hover:cursor-pointer h-auto">
+      <div
+        data-intro
+        className="relative overflow-hidden grid grid-cols-3 w-full bg-linear-to-b from-[#14532D] to-[#092517] rounded-lg border border-white/10 group hover:-translate-y-1 transform transition-all ease-in-out duration-150 active:scale-95 hover:cursor-pointer h-auto"
+        onPointerEnter={playHover}
+        onPointerDown={playPress}
+      >
         <div className="py-3 px-4 flex flex-col gap-1 w-full md:col-span-2 col-span-3">
           <div className="flex items-center justify-between">
             <p className="uppercase font-mono text-[12px] text-[#A8C4B3]">

@@ -1,3 +1,6 @@
+"use client"
+
+import { useSound } from "@/hooks/useSound";
 import { SectionHeader } from "../ui/SectionHeader";
 import {
   SiHtml5,
@@ -119,6 +122,7 @@ const skills = [
 ];
 
 export const StacksSection = ({ id }) => {
+  const { playHover } = useSound()
   return (
     <section className="flex flex-col pt-25 md:pt-20" id={id}>
       <SectionHeader
@@ -137,7 +141,7 @@ export const StacksSection = ({ id }) => {
             </h4>
             <div className="flex flex-row gap-5 flex-wrap gap-y-2">
               {skill.techStack.map((item) => (
-                <div className="flex flex-row gap-2 items-center md:text-muted md:hover:text-text transition-colors ease-out duration-200" key={item.name}>
+                <div className="flex flex-row gap-2 items-center md:text-muted md:hover:text-text transition-colors ease-out duration-200" key={item.name} onPointerEnter={playHover}>
                   {item.icon && <item.icon size={15} />}
                   <span className="text-[14px]">{item.name}</span>
                   {item.learning && (

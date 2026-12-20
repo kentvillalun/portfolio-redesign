@@ -1,3 +1,6 @@
+"use client";
+
+import { useSound } from "@/hooks/useSound";
 import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
 import Link from "next/link";
 
@@ -8,10 +11,15 @@ export const SectionHeader = ({
   action = "#",
   actionLabel = "View all",
   isAction = true,
-  isExternal = false
+  isExternal = false,
 }) => {
+  const { playHover, playPress } = useSound();
+
   return (
-    <header data-intro className="flex items-start justify-between w-full pb-4 border-b border-line gap-1 flex-col">
+    <header
+      data-intro
+      className="flex items-start justify-between w-full pb-4 border-b border-line gap-1 flex-col"
+    >
       <h3 className="font-semibold text-[20px]">{sectionName}</h3>
       <div className="flex flex-row items-center justify-between w-full">
         <p
@@ -25,13 +33,13 @@ export const SectionHeader = ({
             className="flex items-center text-[13px] gap-1 text-muted hover:text-text transition-all ease-in-out duration-150 hover:cursor-pointer"
             href={action}
             target={isExternal ? "_blank" : undefined}
+            onPointerEnter={playHover}
+            onPointerDown={playPress}
           >
-           {actionLabel}
+            {actionLabel}
             {useArrow && <ArrowRightIcon size={14} />}
           </Link>
         )}
-
-      
       </div>
     </header>
   );

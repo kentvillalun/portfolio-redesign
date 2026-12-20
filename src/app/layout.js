@@ -6,6 +6,7 @@ import { MobileHeader } from "@/components/navigation/MobileHeader";
 import { Footer } from "@/components/navigation/Footer";
 import DotBackground from "@/components/ui/DotBackground";
 import PageIntro from "@/components/ui/PageIntro";
+import { SoundProvider } from "@/components/SoundProvider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -37,20 +38,22 @@ export default function RootLayout({ children }) {
       </head>
       <body className="min-h-full flex flex-col md:flex-row">
         <PageIntro />
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
-          <aside className="hidden md:block sticky top-0 h-svh shrink-0">
-            <Sidebar />
-          </aside>
-          <MobileHeader />
+        <SoundProvider>
+          <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+            <aside className="hidden md:block sticky top-0 h-svh shrink-0">
+              <Sidebar />
+            </aside>
+            <MobileHeader />
 
-          <main className="flex-1 relative isolate pt-18.5 md:pt-0">
-            <DotBackground />
-            <div className="mx-auto w-full lg:max-w-3xl md:max-w-2xl px-4">
-              {children}
-              <Footer />
-            </div>
-          </main>
-        </ThemeProvider>
+            <main className="flex-1 relative isolate pt-18.5 md:pt-0">
+              <DotBackground />
+              <div className="mx-auto w-full lg:max-w-3xl md:max-w-2xl px-4">
+                {children}
+                <Footer />
+              </div>
+            </main>
+          </ThemeProvider>
+        </SoundProvider>
       </body>
     </html>
   );

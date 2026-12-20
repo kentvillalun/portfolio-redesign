@@ -3,6 +3,7 @@
 import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
 import { SectionHeader } from "../ui/SectionHeader";
 import Link from "next/link";
+import { useSound } from "@/hooks/useSound";
 
 const achievements = [
   {
@@ -20,6 +21,7 @@ const achievements = [
 ];
 
 export const AchievementsSection = ({ id }) => {
+  const { playHover, playPress } = useSound();
   return (
     <section className="flex flex-col pt-25 md:pt-20" id={id}>
       <SectionHeader
@@ -34,9 +36,7 @@ export const AchievementsSection = ({ id }) => {
             key={item.name}
           >
             <div className="flex items-center justify-between w-full">
-              <h4 className="font-medium text-[15px] text-text">
-                {item.name}
-              </h4>
+              <h4 className="font-medium text-[15px] text-text">{item.name}</h4>
               <span className="font-mono  text-[12px]">{item.date}</span>
             </div>
             <p className="text-[14px]">{item.description}</p>
@@ -44,6 +44,8 @@ export const AchievementsSection = ({ id }) => {
               <Link
                 className="text-[13px] md:text-muted text-text hover:text-text transition-colors items-center ease-out duration-200 flex flex-row gap-1 "
                 href={"#"}
+                onPointerEnter={playHover}
+                onPointerDown={playPress}
               >
                 {item.actionLabel} <ArrowRightIcon />
               </Link>
