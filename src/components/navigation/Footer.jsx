@@ -39,7 +39,7 @@ const links = [
 export const Footer = () => {
   return (
     <footer className="mt-20 flex flex-col gap-6 border-t border-line pt-6 pb-10 md:flex-row md:justify-between">
-      <div className="flex flex-col gap-3">
+      <div className="flex flex-col gap-3 justify-between">
         <nav aria-label="Footer" className="flex flex-wrap gap-x-4 gap-y-1">
           {navLinks.map((item) => (
             <Link
@@ -54,10 +54,10 @@ export const Footer = () => {
         <p className="text-[13px] text-muted">
           © {new Date().getFullYear()} Kent Villalun
         </p>
-        <p className="text-[13px] text-muted">Theme transition by Skiper UI</p>
+        {/* <p className="text-[13px] text-muted">Theme transition by Skiper UI</p> */}
       </div>
 
-      <div className="flex flex-col gap-3 md:items-end">
+      <div className="flex flex-col gap-3 md:items-end justify-between">
         <div className="flex flex-row gap-2">
           {links.map((link) => (
             <a
