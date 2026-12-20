@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
 import { SectionHeader } from "../ui/SectionHeader";
 import { useSound } from "@/hooks/useSound";
+import { hapticTrigger } from "ios-haptics";
 
 const EMAIL = "villalunkent03@gmail.com";
 
@@ -77,6 +78,7 @@ export const ContactSection = ({ id }) => {
                 onClick={handleCopy}
                 onPointerEnter={playHover}
                 onPointerDown={playPress}
+                ref={hapticTrigger}
               >
                 <span aria-live="polite">{copied ? "Copied" : "Copy"}</span>
               </button>
@@ -89,6 +91,7 @@ export const ContactSection = ({ id }) => {
                 download={row.download}
                 onPointerEnter={playHover}
                 onPointerDown={playPress}
+                ref={hapticTrigger}
               >
                 {row.actionLabel} <ArrowRightIcon />
               </a>

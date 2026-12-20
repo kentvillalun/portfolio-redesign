@@ -4,6 +4,7 @@ import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
 import { SectionHeader } from "../ui/SectionHeader";
 import Link from "next/link";
 import { useSound } from "@/hooks/useSound";
+import { hapticTrigger } from "ios-haptics";
 
 const achievements = [
   {
@@ -46,6 +47,7 @@ export const AchievementsSection = ({ id }) => {
                 href={"#"}
                 onPointerEnter={playHover}
                 onPointerDown={playPress}
+                ref={hapticTrigger}
               >
                 {item.actionLabel} <ArrowRightIcon />
               </Link>

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { SectionHeader } from "../ui/SectionHeader";
 import { useSound } from "@/hooks/useSound";
+import { hapticTrigger } from "ios-haptics";
 
 const projects = [
   {
@@ -43,6 +44,7 @@ export const ProjectsSection = ({ id }) => {
             className="flex flex-col md:flex-row gap-3.5 md:gap-5 w-full pb-4 border-b border-line-soft group pt-6 hover:bg-surface/50 transition-colors ease-out duration-200 focus-visible:bg-surface/50"
             onPointerEnter={playHover}
             onPointerDown={playPress}
+            ref={hapticTrigger}
           >
             <div className="relative min-w-full border border-line overflow-hidden rounded-md h-60 md:h-25 md:max-w-48 md:min-w-48">
               <Image

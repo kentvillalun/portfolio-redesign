@@ -14,6 +14,7 @@ const SOUNDS = {
 };
 
 const HOVER_GAP_MS = 60;
+const TAP_RELEASE_MS = 70;
 
 export const SoundContext = createContext();
 
@@ -31,21 +32,34 @@ export const SoundProvider = ({ children }) => {
     press(name, { volume });
   };
 
-  const playHover = () => {
-    if (!sound) return;
+  const playHover = (e) => {
+    if (!sound || e.pointerType !== "mouse") return;
     const now = performance.now();
     if (now - lastHoverAt.current < HOVER_GAP_MS) return;
     lastHoverAt.current = now;
     play("hover");
   };
 
-  const playPress = () => {
+  const playPress = (e) => {
     if (!sound) return;
-    play("press");
     const { name, volume } = SOUNDS.press;
-    window.addEventListener("pointerup", () => release(name, { volume }), {
-      once: true,
-    });
+
+    if (e.pointerType === "mouse") {
+      play("press");
+      window.addEventListener("pointerup", () => release(name, { volume }), {
+        once: true,
+      });
+      return;
+    }
+
+    const cancel = () => window.removeEventListener("pointerup", tap);
+    const tap = () => {
+      window.removeEventListener("pointercancel", cancel);
+      play("press");
+      setTimeout(() => release(name, { volume }), TAP_RELEASE_MS);
+    };
+    window.addEventListener("pointerup", tap, { once: true });
+    window.addEventListener("pointercancel", cancel, { once: true });
   };
 
   const playMenuOpen = () => {

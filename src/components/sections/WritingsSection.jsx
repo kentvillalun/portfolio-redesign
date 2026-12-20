@@ -5,6 +5,7 @@ import { SectionHeader } from "../ui/SectionHeader";
 import Image from "next/image";
 import { formatDate } from "@/lib/formatDate";
 import { useSound } from "@/hooks/useSound";
+import { hapticTrigger } from "ios-haptics";
 
 const writings = [
   {
@@ -60,6 +61,7 @@ export const WritingsSection = ({ id }) => {
             className="flex flex-col gap-3 group pb-4 border-b border-line-soft transition hover:bg-surface/50 ease-out duration-200 pt-6 focus-visible:bg-surface/50"
             onPointerEnter={playHover}
             onPointerDown={playPress}
+            ref={hapticTrigger}
           >
             <div className="relative h-50 w-full border border-line overflow-hidden rounded-md">
               <Image
@@ -88,6 +90,7 @@ export const WritingsSection = ({ id }) => {
               className="flex flex-col gap-1 py-4 border-b border-line-soft group items-start hover:bg-surface/50 focus-visible:bg-surface/50 transition-colors ease-out duration-200"
               onPointerEnter={playHover}
               onPointerDown={playPress}
+              ref={hapticTrigger}
             >
               <div className="flex flex-col gap-1 md:flex-row-reverse md:items-center justify-between w-full items-start">
                 <p className="text-muted font-mono text-[12px] group-hover:text-text transition-colors ease-out duration-200 text-nowrap group-focus-visible:text-text">

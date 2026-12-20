@@ -10,6 +10,7 @@ import {
 import Link from "next/link";
 import { homeItems } from "@/lib/navItems";
 import { useSound } from "@/hooks/useSound";
+import { hapticTrigger } from "ios-haptics";
 
 const navLinks = [...homeItems, { label: "About me", href: "/about" }];
 
@@ -50,6 +51,7 @@ export const Footer = () => {
               className="text-[13px] text-muted hover:text-text transition-colors ease-out duration-150"
               onPointerEnter={playHover}
               onPointerDown={playPress}
+              ref={hapticTrigger}
             >
               {item.label}
             </Link>
@@ -73,6 +75,7 @@ export const Footer = () => {
               download={link.download}
               onPointerEnter={playHover}
               onPointerDown={playPress}
+              ref={hapticTrigger}
               className="flex h-8 w-8 items-center justify-center rounded-lg border border-line hover:bg-surface transition-colors ease-out duration-200 focus-visible:ring-2 focus-visible:ring-text"
             >
               <link.icon size={16} />
@@ -85,6 +88,7 @@ export const Footer = () => {
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           onPointerEnter={playHover}
           onPointerDown={playPress}
+          ref={hapticTrigger}
         >
           Back to top
           <ArrowUpIcon size={14} />

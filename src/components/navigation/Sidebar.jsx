@@ -10,6 +10,7 @@ import Link from "next/link";
 import { useThemeCycle } from "@/hooks/useThemeCycle";
 import { homeItems } from "@/lib/navItems";
 import { useSound } from "@/hooks/useSound";
+import { hapticTrigger } from "ios-haptics";
 
 const about = { name: "Kent Villalun", role: "Full-Stack Developer" };
 
@@ -36,12 +37,13 @@ export const Sidebar = () => {
           className="text-[15px] font-semibold"
           href={"/#home"}
           onPointerDown={playPress}
+          ref={hapticTrigger}
         >
           {about.name}
         </Link>
         <p className="text-[12px] text-muted">{about.role}</p>
 
-        <nav aria-label="Main" className="mt-8 flex flex-col gap-1.5">
+        <nav aria-label="Main" className="mt-8 flex flex-col gap-1">
           <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-muted">
             Portfolio
           </p>
@@ -53,6 +55,7 @@ export const Sidebar = () => {
               className="flex items-center gap-2.5 rounded-md px-3 py-2 text-[14px] text-muted transition-colors duration-150 ease-out hover:text-text"
               onPointerEnter={playHover}
               onPointerDown={playPress}
+              ref={hapticTrigger}
             >
               <item.icon size={16} />
               {item.label}
@@ -64,6 +67,7 @@ export const Sidebar = () => {
             className={`flex items-center gap-2.5 rounded-md px-3 py-2 text-[14px] text-muted transition-colors duration-150 ease-out hover:text-text mt-2.5`}
             onPointerEnter={playHover}
             onPointerDown={playPress}
+            ref={hapticTrigger}
           >
             About me
           </Link>
@@ -78,6 +82,7 @@ export const Sidebar = () => {
           className="btn-resume transform hover:-translate-y-0.5 transition-all ease-in-out duration-200"
           onPointerEnter={playHover}
           onPointerDown={playPress}
+          ref={hapticTrigger}
         >
           Resume
         </a>
@@ -91,6 +96,7 @@ export const Sidebar = () => {
                 target="_blank"
                 onPointerEnter={playHover}
                 onPointerDown={playPress}
+                ref={hapticTrigger}
               >
                 {link.label}
                 <ArrowUpRightIcon size={14} />
@@ -106,6 +112,7 @@ export const Sidebar = () => {
             onClick={handleToggleTheme}
             onPointerEnter={playHover}
             onPointerDown={playPress}
+            ref={hapticTrigger}
           >
             <current.icon size={16} />
             {/* <span className="text-muted">Theme</span> */}
@@ -120,7 +127,8 @@ export const Sidebar = () => {
             onClick={toggleSound}
             aria-label="Toggle theme"
             onPointerEnter={playHover}
-            onPointerDown={playPress}
+            
+            ref={hapticTrigger}
           >
             <SoundIcon size={16} />
           </button>

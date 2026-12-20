@@ -2,6 +2,7 @@
 
 import { useSound } from "@/hooks/useSound";
 import { ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
+import { hapticTrigger } from "ios-haptics";
 import Link from "next/link";
 
 export const SectionHeader = ({
@@ -35,6 +36,7 @@ export const SectionHeader = ({
             target={isExternal ? "_blank" : undefined}
             onPointerEnter={playHover}
             onPointerDown={playPress}
+            ref={hapticTrigger}
           >
             {actionLabel}
             {useArrow && <ArrowRightIcon size={14} />}

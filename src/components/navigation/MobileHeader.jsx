@@ -12,6 +12,7 @@ import {
   SpeakerSimpleHighIcon,
 } from "@phosphor-icons/react/dist/ssr";
 import { useSound } from "@/hooks/useSound";
+import { hapticTrigger } from "ios-haptics";
 
 const MotionLink = motion.create(Link);
 
@@ -50,6 +51,7 @@ export const MobileHeader = () => {
             className="text-[15px] font-semibold"
             href={"/#home"}
             onPointerDown={playPress}
+            ref={hapticTrigger}
           >
             Kent Villalun
           </Link>
@@ -76,6 +78,7 @@ export const MobileHeader = () => {
               }}
               onPointerEnter={playHover}
               onPointerDown={playPress}
+              ref={hapticTrigger}
             >
               <motion.span
                 className="block h-px w-4 bg-text"
@@ -119,6 +122,7 @@ export const MobileHeader = () => {
                     onClick={() => setIsMenuOpen(false)}
                     onPointerEnter={playHover}
                     onPointerDown={playPress}
+                    ref={hapticTrigger}
                   >
                     <row.icon size={16} />
                     {row.label}
@@ -131,6 +135,7 @@ export const MobileHeader = () => {
                   onClick={() => setIsMenuOpen(false)}
                   onPointerEnter={playHover}
                   onPointerDown={playPress}
+                  ref={hapticTrigger}
                 >
                   About me
                 </MotionLink>
@@ -143,6 +148,7 @@ export const MobileHeader = () => {
                   onClick={() => setIsMenuOpen(false)}
                   onPointerEnter={playHover}
                   onPointerDown={playPress}
+                  ref={hapticTrigger}
                 >
                   Resume
                 </motion.a>
@@ -157,6 +163,7 @@ export const MobileHeader = () => {
                   onClick={handleToggleTheme}
                   onPointerEnter={playHover}
                   onPointerDown={playPress}
+                  ref={hapticTrigger}
                 >
                   <current.icon size={16} />
                   <span className="text-muted">Theme</span>
@@ -172,7 +179,8 @@ export const MobileHeader = () => {
                   type="button"
                   onClick={toggleSound}
                   onPointerEnter={playHover}
-                  onPointerDown={playPress}
+                 
+                  ref={hapticTrigger}
                 >
                   <SoundIcon size={16} />
                 </button>
