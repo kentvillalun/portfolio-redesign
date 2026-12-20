@@ -50,7 +50,7 @@ export const ContactSection = ({ id }) => {
   };
 
   return (
-    <section className="flex flex-col pt-15" id={id}>
+    <section className="flex flex-col md:pt-20 pt-25" id={id}>
       <SectionHeader
         isAction={false}
         sectionName={"Contact"}

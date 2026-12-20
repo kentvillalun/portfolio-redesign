@@ -120,7 +120,7 @@ const skills = [
 
 export const StacksSection = ({ id }) => {
   return (
-    <section className="flex flex-col pt-15" id={id}>
+    <section className="flex flex-col pt-25 md:pt-20" id={id}>
       <SectionHeader
         isAction={false}
         sectionName={"Stack"}

@@ -10,7 +10,7 @@ import { Wrapper } from "@/components/ui/Wrapper";
 
 export default function Home() {
   return (
-    <div className="flex flex-col w-full gap-5">
+    <div className="flex flex-col w-full">
       <Wrapper>
         <HeroSection id={"home"} />
       </Wrapper>
