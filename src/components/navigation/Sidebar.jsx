@@ -34,9 +34,10 @@ export const Sidebar = () => {
     >
       <div>
         <Link
-          className="text-[15px] font-semibold"
+          className="text-[15px] font-semibold text-text hover:text-muted transition-colors ease-out duration-200"
           href={"/#home"}
           onPointerDown={playPress}
+          onPointerEnter={playHover}
           ref={hapticTrigger}
         >
           {about.name}

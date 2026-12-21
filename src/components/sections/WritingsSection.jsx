@@ -6,35 +6,9 @@ import Image from "next/image";
 import { formatDate } from "@/lib/formatDate";
 import { useSound } from "@/hooks/useSound";
 import { hapticTrigger } from "ios-haptics";
+import { writings } from "@/lib/writings";
 
-const writings = [
-  {
-    id: 1,
-    date: "2026-08-01",
-    readTime: 2,
-    title: `The Illusion of "Just Apply"`,
-    excerpt:
-      "I sent a lot of applications and got one reply. It was still worth it.",
-    photo: "/writings-1.webp",
-  },
-  {
-    id: 2,
-    date: "2026-09-01",
-    readTime: 4,
-    title: `Engineering Isn't Just Architecture. It's Communication.`,
-    excerpt:
-      "Explaining clearly and treating feedback as a loop is part of the engineering.",
-    photo: "/writings-2.webp",
-  },
-  {
-    id: 3,
-    date: "2026-11-04",
-    readTime: 3,
-    title: "We Never Had a Winning Setup. We Had a Team.",
-    excerpt: "Short on funds, parts and time, but still won gold medal",
-    photo: "/writings-3.webp",
-  },
-];
+
 
 const sorted = [...writings].sort(
   (x, y) => new Date(y.date) - new Date(x.date),
@@ -54,11 +28,12 @@ export const WritingsSection = ({ id }) => {
           sectionName={"Writings"}
           subtitle={"What I figured out the hard way."}
           action={"/writings"}
+          actionLabel="All writings"
         />
 
         <div className="flex flex-col">
           <button
-            className="flex flex-col gap-3 group pb-4 border-b border-line-soft transition hover:bg-surface/50 ease-out duration-200 pt-6 focus-visible:bg-surface/50"
+            className="flex flex-col gap-3 group pb-4 border-b border-line-soft transition hover:bg-surface/50 ease-out duration-200 pt-6 focus-visible:bg-surface/50 hover:cursor-pointer"
             onPointerEnter={playHover}
             onPointerDown={playPress}
             ref={hapticTrigger}
@@ -86,8 +61,8 @@ export const WritingsSection = ({ id }) => {
 
           {rest.map((writing) => (
             <button
-              key={writing.id}
-              className="flex flex-col gap-1 py-4 border-b border-line-soft group items-start hover:bg-surface/50 focus-visible:bg-surface/50 transition-colors ease-out duration-200"
+              key={writing.slug}
+              className="flex flex-col gap-1 py-4 border-b border-line-soft group items-start hover:bg-surface/50 focus-visible:bg-surface/50 transition-colors ease-out duration-200 hover:cursor-pointer"
               onPointerEnter={playHover}
               onPointerDown={playPress}
               ref={hapticTrigger}
