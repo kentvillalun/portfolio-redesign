@@ -46,7 +46,7 @@ export const ProjectsSection = ({ id }) => {
             onPointerDown={playPress}
             ref={hapticTrigger}
           >
-            <div className="relative min-w-full border border-line overflow-hidden rounded-md h-60 md:h-25 md:max-w-48 md:min-w-48">
+            <div className="relative min-w-full border border-line overflow-hidden rounded-lg h-60 md:h-25 md:max-w-48 md:min-w-48">
               <Image
                 src={project.media}
                 alt={project.name}

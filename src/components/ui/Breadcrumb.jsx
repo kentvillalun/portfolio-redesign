@@ -8,27 +8,37 @@ export const Breadcrumb = ({ items = [] }) => {
   const { playHover, playPress } = useSound();
 
   return (
-    <nav
-      className="text-[12px] flex items-center text-muted gap-2"
-      aria-label="Breadcrumb"
-    >
-      {items.map((item, i) => {
-        const isLast = i === items.length - 1;
-        return (
-          <div key={item.label} className="flex gap-2">
-            <Link
-              href={item.href ?? ""}
-              className={`${isLast ? "text-text" : "text-muted hover:text-text transition-colors ease-out duration-200"}`}
-              onPointerEnter={playHover}
-              onPointerDown={playPress}
-              ref={hapticTrigger}
-            >
-              {item.label}
-            </Link>
-            {!isLast && <p className="">/</p>}
-          </div>
-        );
-      })}
+    <nav aria-label="Breadcrumb">
+      <ol className="flex items-center gap-2 text-[12px] text-muted">
+        {items.map((item, i) => {
+          const isLast = i === items.length - 1;
+
+          if (isLast) {
+            return (
+              <li key={item.label} className="min-w-0">
+                <p className="block truncate text-text" aria-current="page">
+                  {item.label}
+                </p>
+              </li>
+            );
+          }
+
+          return (
+            <li key={item.label} className="flex shrink-0 items-center gap-2">
+              <Link
+                href={item.href}
+                className="transition-colors duration-200 ease-out hover:text-text focus-visible:text-text focus-visible:underline focus-visible:underline-offset-[3px]"
+                onPointerEnter={playHover}
+                onPointerDown={playPress}
+                ref={hapticTrigger}
+              >
+                {item.label}
+              </Link>
+              <p aria-hidden="true">/</p>
+            </li>
+          );
+        })}
+      </ol>
     </nav>
   );
 };

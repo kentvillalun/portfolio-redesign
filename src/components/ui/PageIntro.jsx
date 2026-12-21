@@ -3,7 +3,7 @@
 import { useLayoutEffect } from "react";
 
 const SELECTOR =
-  ":is(header, aside, main) :is(h1, h2, h3, p, a, button, img, span, div), [data-intro]";
+  ":is(header, aside, main) :is(h1, h2, h3, p, a, button, img, span, div, footer), [data-intro]";
 const SECONDS_PER_PIXEL_Y = 0.0009;
 const SECONDS_PER_PIXEL_X = 0.0003;
 

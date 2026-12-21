@@ -1,12 +1,12 @@
 "use client";
 
-import { useRouter } from "next/navigation";
 import { SectionHeader } from "../ui/SectionHeader";
 import Image from "next/image";
 import { formatDate } from "@/lib/formatDate";
 import { useSound } from "@/hooks/useSound";
 import { hapticTrigger } from "ios-haptics";
 import { writings } from "@/lib/writings";
+import Link from "next/link";
 
 
 
@@ -17,7 +17,7 @@ const sorted = [...writings].sort(
 const [latest, ...rest] = sorted;
 
 export const WritingsSection = ({ id }) => {
-  const router = useRouter();
+
 
   const { playHover, playPress } = useSound();
 
@@ -32,13 +32,14 @@ export const WritingsSection = ({ id }) => {
         />
 
         <div className="flex flex-col">
-          <button
+          <Link
             className="flex flex-col gap-3 group pb-4 border-b border-line-soft transition hover:bg-surface/50 ease-out duration-200 pt-6 focus-visible:bg-surface/50 hover:cursor-pointer"
             onPointerEnter={playHover}
             onPointerDown={playPress}
             ref={hapticTrigger}
+            href={`/writings/${latest.slug}`}
           >
-            <div className="relative h-50 w-full border border-line overflow-hidden rounded-md">
+            <div className="relative h-50 w-full border border-line overflow-hidden rounded-lg">
               <Image
                 src={latest.photo}
                 fill
@@ -57,15 +58,16 @@ export const WritingsSection = ({ id }) => {
                 {latest.excerpt}
               </p>
             </div>
-          </button>
+          </Link>
 
           {rest.map((writing) => (
-            <button
+            <Link
               key={writing.slug}
               className="flex flex-col gap-1 py-4 border-b border-line-soft group items-start hover:bg-surface/50 focus-visible:bg-surface/50 transition-colors ease-out duration-200 hover:cursor-pointer"
               onPointerEnter={playHover}
               onPointerDown={playPress}
               ref={hapticTrigger}
+              href={`writings/${writing.slug}`}
             >
               <div className="flex flex-col gap-1 md:flex-row-reverse md:items-center justify-between w-full items-start">
                 <p className="text-muted font-mono text-[12px] group-hover:text-text transition-colors ease-out duration-200 text-nowrap group-focus-visible:text-text">
@@ -78,7 +80,7 @@ export const WritingsSection = ({ id }) => {
               <p className="text-muted text-[14px] group-hover:text-text transition-all ease-out duration-200 text-start group-focus-visible:text-text">
                 {writing.excerpt}
               </p>
-            </button>
+            </Link>
           ))}
         </div>
       </section>

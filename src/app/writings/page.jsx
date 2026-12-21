@@ -29,24 +29,34 @@ export default function WritingsPage() {
           title={"Writings"}
           subtitle={"What I figured out the hard way."}
           action={
-            <div className="flex border border-line rounded-lg">
+            <div
+              role="group"
+              aria-label="Change view"
+              className="flex border border-line rounded-lg"
+            >
               <button
-                className={`py-[8.5px] px-[10.5px] hover:cursor-pointer text-muted hover:text-text transition-colors ease-out duration-200 ${viewMode === "list" ? "bg-surface/50 text-text" : ""}`}
+                type="button"
+                aria-label="List view"
+                aria-pressed={viewMode === "list"}
+                className={`py-[8.5px] px-[10.5px] hover:cursor-pointer transition-colors ease-out duration-200 ${viewMode === "list" ? "bg-surface/50 text-text" : "text-muted hover:text-text focus-visible:text-text"}`}
                 onClick={() => setViewMode("list")}
                 onPointerEnter={playHover}
                 onPointerDown={playPress}
                 ref={hapticTrigger}
               >
-                <RowsIcon size={18} />
+                <RowsIcon size={18} aria-hidden="true" />
               </button>
               <button
-                className={`py-[8.5px] px-[10.5px] hover:cursor-pointer text-muted hover:text-text transition-colors ease-out duration-200 ${viewMode === "grid" ? "bg-surface/50 text-text" : ""}`}
+                type="button"
+                aria-label="Grid view"
+                aria-pressed={viewMode === "grid"}
+                className={`py-[8.5px] px-[10.5px] hover:cursor-pointer transition-colors ease-out duration-200 ${viewMode === "grid" ? "bg-surface/50 text-text" : "text-muted hover:text-text focus-visible:text-text"}`}
                 onClick={() => setViewMode("grid")}
                 onPointerEnter={playHover}
                 onPointerDown={playPress}
                 ref={hapticTrigger}
               >
-                <SquaresFourIcon size={18} />
+                <SquaresFourIcon size={18} aria-hidden="true" />
               </button>
             </div>
           }
@@ -67,10 +77,10 @@ export default function WritingsPage() {
                 ref={hapticTrigger}
                 href={`/writings/${item.slug}`}
               >
-                <div className={`relative  border border-line overflow-hidden rounded-md  ${viewMode === 'list' ? "min-w-27 h-18 max-w-27 md:min-w-36 md:max-w-36 md:h-24" : "min-w-full h-34 md:h-40"}`}>
+                <div className={`relative  border border-line overflow-hidden rounded-lg  ${viewMode === 'list' ? "min-w-27 h-18 max-w-27 md:min-w-36 md:max-w-36 md:h-24" : "min-w-full h-34 md:h-40"}`}>
                   <Image
                     src={item.photo}
-                    alt={item.title}
+                    alt=""
                     fill
                     loading="eager"
                     className="object-cover transform group-hover:scale-105 transition-all ease-out duration-200 group-focus-visible:scale-105"
@@ -80,9 +90,9 @@ export default function WritingsPage() {
                   <p className="text-muted font-mono text-[12px] group-hover:text-text transition-colors ease-out duration-200 text-nowrap group-focus-visible:text-text">
                     {formatDate(item.date)} · {item.readTime} min read
                   </p>
-                  <h3 className="font-medium text-[15px] text-text text-start underline-offset-[3px] group-hover:underline group-focus-visible:underline">
+                  <h2 className="font-medium text-[15px] text-text text-start underline-offset-[3px] group-hover:underline group-focus-visible:underline">
                     {item.title}
-                  </h3>
+                  </h2>
                   <p className={`text-muted text-[14px] group-hover:text-text transition-all ease-out duration-200 text-start group-focus-visible:text-text hidden md:flex ${viewMode === 'grid' && "md:hidden"}`}>
                     {item.excerpt}
                   </p>

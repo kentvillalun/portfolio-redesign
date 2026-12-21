@@ -67,7 +67,7 @@ export const MobileHeader = () => {
             <button
               type="button"
               aria-label={isMenuOpen ? "Close menu" : "Open menu"}
-              className="flex size-10 flex-col items-center justify-center gap-1 rounded-md border border-line hover:cursor-pointer"
+              className="flex size-10 flex-col items-center justify-center gap-1 rounded-lg border border-line hover:cursor-pointer"
               onClick={() => {
                 setIsMenuOpen((prev) => !prev);
                 if (isMenuOpen) {
@@ -117,7 +117,7 @@ export const MobileHeader = () => {
                   <MotionLink
                     key={row.label}
                     href={row.href}
-                    className="flex items-center gap-2.5 rounded-md px-3 py-2 text-[14px] text-muted transition-colors duration-150 ease-out hover:text-text"
+                    className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-[14px] text-muted transition-colors duration-150 ease-out hover:text-text"
                     variants={item}
                     onClick={() => setIsMenuOpen(false)}
                     onPointerEnter={playHover}
@@ -130,7 +130,7 @@ export const MobileHeader = () => {
                 ))}
                 <MotionLink
                   href={"/about"}
-                  className="flex items-center gap-2.5 rounded-md px-3 py-2 text-[14px] text-muted transition-colors duration-150 ease-out hover:text-text"
+                  className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-[14px] text-muted transition-colors duration-150 ease-out hover:text-text"
                   variants={item}
                   onClick={() => setIsMenuOpen(false)}
                   onPointerEnter={playHover}
@@ -140,7 +140,7 @@ export const MobileHeader = () => {
                   About me
                 </MotionLink>
                 <motion.a
-                  className="flex items-center gap-2.5 rounded-md px-3 py-2 text-[14px] text-muted transition-colors duration-150 ease-out hover:text-text"
+                  className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-[14px] text-muted transition-colors duration-150 ease-out hover:text-text"
                   download
                   href="/resume.pdf"
                   target="_blank"
