@@ -15,7 +15,7 @@ export default async function WritingsDetailedPage({ params }) {
   if (index === -1) notFound();
 
   const isExist = writings[index];
-  const nextPost = writings[index - 1];
+  const nextPost = writings[(index - 1 + writings.length) % writings.length];
 
   const { sections } = await import(`@/lib/content/writings/${slug}`);
 
@@ -75,8 +75,8 @@ export default async function WritingsDetailedPage({ params }) {
         nextLink={nextPost ? `/writings/${nextPost.slug}` : ""}
         rightButtonLabel={"All writings"}
         rightButtonLink="/writings"
-        photoUrl={nextPost.photo}
-        description={nextPost.excerpt}
+        photoUrl={nextPost?.photo ?? ""}
+        description={nextPost?.excerpt ?? ""}
       />
     </div>
   );

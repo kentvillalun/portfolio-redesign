@@ -15,6 +15,7 @@ export default async function ProjectDetailedPage({ params }) {
   const isExist = projects[index];
 
   if (!isExist) notFound();
+  
   const nextProjects = [1, 2]
     .map((offset) => projects[(index + offset) % projects.length])
     .filter(Boolean);
