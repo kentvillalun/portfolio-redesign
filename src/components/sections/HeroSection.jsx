@@ -87,7 +87,7 @@ export const HeroSection = ({ id }) => {
                   download={isResume}
                   onPointerEnter={playHover}
                   onPointerDown={playPress}
-                  ref={hapticTrigger}
+                
                 >
                   <link.icon size={16} />
                   {isResume && (

@@ -24,7 +24,7 @@ export default async function ProjectDetailedPage({ params }) {
 
   const eyebrows = content?.eyebrows ?? [];
 
-  console.log(nextProjects);
+ 
   return (
     <div className="pt-10 pb-20 flex flex-col w-full md:gap-10 gap-8">
       <Breadcrumb
