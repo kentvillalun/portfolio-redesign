@@ -75,7 +75,6 @@ export const Footer = () => {
               download={link.download}
               onPointerEnter={playHover}
               onPointerDown={playPress}
-              ref={hapticTrigger}
               className="flex h-8 w-8 items-center justify-center rounded-lg border border-line hover:bg-surface/50 transition-colors ease-gentle duration-200 focus-visible:ring-2 focus-visible:ring-text"
             >
               <link.icon size={16} />

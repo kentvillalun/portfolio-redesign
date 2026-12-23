@@ -3,7 +3,6 @@
 import { useSound } from "@/hooks/useSound";
 import Link from "next/link";
 import { ArrowUpRightIcon } from "@phosphor-icons/react/ssr";
-import { hapticTrigger } from "ios-haptics";
 
 export const ProjectsLinks = ({ links }) => {
   const { playHover, playPress } = useSound();
@@ -18,7 +17,6 @@ export const ProjectsLinks = ({ links }) => {
             key={l.name}
             onPointerEnter={playHover}
             onPointerDown={playPress}
-            ref={hapticTrigger}
             target="_blank"
             className="md:text-muted hover:text-text transition-colors duration-200 ease-gentle focus-visible:text-text font-medium text-[14px] flex items-center gap-1"
           >

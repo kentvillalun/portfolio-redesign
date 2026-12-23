@@ -83,7 +83,6 @@ export const Sidebar = () => {
           className="btn-resume transform hover:-translate-y-0.5 transition-all ease-gentle duration-200"
           onPointerEnter={playHover}
           onPointerDown={playPress}
-          ref={hapticTrigger}
         >
           Resume
         </a>
@@ -97,7 +96,6 @@ export const Sidebar = () => {
                 target="_blank"
                 onPointerEnter={playHover}
                 onPointerDown={playPress}
-                ref={hapticTrigger}
               >
                 {link.label}
                 <ArrowUpRightIcon size={14} />
@@ -128,7 +126,6 @@ export const Sidebar = () => {
             onClick={toggleSound}
             aria-label="Toggle theme"
             onPointerEnter={playHover}
-            
             ref={hapticTrigger}
           >
             <SoundIcon size={16} />

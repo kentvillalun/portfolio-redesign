@@ -148,7 +148,6 @@ export const MobileHeader = () => {
                   onClick={() => setIsMenuOpen(false)}
                   onPointerEnter={playHover}
                   onPointerDown={playPress}
-                  ref={hapticTrigger}
                 >
                   Resume
                 </motion.a>
@@ -179,7 +178,6 @@ export const MobileHeader = () => {
                   type="button"
                   onClick={toggleSound}
                   onPointerEnter={playHover}
-                 
                   ref={hapticTrigger}
                 >
                   <SoundIcon size={16} />

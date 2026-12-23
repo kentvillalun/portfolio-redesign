@@ -36,7 +36,6 @@ export const SectionHeader = ({
             target={isExternal ? "_blank" : undefined}
             onPointerEnter={playHover}
             onPointerDown={playPress}
-            ref={hapticTrigger}
           >
             {actionLabel}
             {useArrow && <ArrowRightIcon size={14} />}

@@ -91,7 +91,6 @@ export const ContactSection = ({ id }) => {
                 download={row.download}
                 onPointerEnter={playHover}
                 onPointerDown={playPress}
-                ref={hapticTrigger}
               >
                 {row.actionLabel} <ArrowRightIcon />
               </a>
