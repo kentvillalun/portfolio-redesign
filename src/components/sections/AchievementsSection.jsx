@@ -14,6 +14,7 @@ const achievements = [
       "IoT application development category, with the team behind Busina.",
     date: "Nov 2026",
     actionLabel: "See Busina",
+    href: "/projects/busina"
   },
   {
     name: "Dean's Lister",
@@ -45,7 +46,7 @@ export const AchievementsSection = ({ id }) => {
             {item.actionLabel && (
               <Link
                 className="text-[13px] md:text-muted text-text hover:text-text transition-colors items-center ease-gentle duration-200 flex flex-row gap-1 group "
-                href={"#"}
+                href={item.href}
                 onPointerEnter={playHover}
                 onPointerDown={playPress}
                 ref={hapticTrigger}

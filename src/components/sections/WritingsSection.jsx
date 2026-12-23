@@ -40,7 +40,7 @@ export const WritingsSection = ({ id }) => {
             ref={hapticTrigger}
             href={`/writings/${latest.slug}`}
           >
-            <div className="relative h-50 w-full border border-line overflow-hidden rounded-lg md:grayscale transition-all group-hover:grayscale-0 duration-200 ease-gentle">
+            <div className="relative h-50 md:h-60 w-full border border-line overflow-hidden rounded-lg md:grayscale transition-all group-hover:grayscale-0 duration-200 ease-gentle">
               <Image
                 src={latest.photo}
                 fill

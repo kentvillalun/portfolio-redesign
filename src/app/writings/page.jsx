@@ -64,7 +64,7 @@ export default function WritingsPage() {
         />
 
         <div
-          className={`${viewMode === "list" ? "flex flex-col" : "grid grid-cols-2 lg:grid-cols-3 gap-6"}`}
+          className={`${viewMode === "list" ? "flex flex-col" : "grid grid-cols-2 lg:grid-cols-3 gap-6 py-6"}`}
         >
           {sorted.map((item, i) => {
             const isFirst = i === 0;
@@ -72,7 +72,7 @@ export default function WritingsPage() {
             return (
               <Link
                 key={item.slug}
-                className={`flex gap-4 ${(isFirst && viewMode === 'list') ? "pt-6 pb-5" : "py-5"}  group items-start hover:cursor-pointer ${viewMode === "list" ? "flex-row border-b border-line-soft" : "flex-col pb-0"} `}
+                className={`flex gap-4 ${(isFirst && viewMode === 'list') ? "pt-6 pb-4" : "py-4"} ${viewMode === "grid" && "py-0!"}  group items-start hover:cursor-pointer ${viewMode === "list" ? "flex-row border-b border-line-soft" : "flex-col pb-0"} `}
                 onPointerEnter={playHover}
                 onPointerDown={playPress}
                 ref={hapticTrigger}

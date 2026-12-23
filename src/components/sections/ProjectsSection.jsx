@@ -5,30 +5,8 @@ import { SectionHeader } from "../ui/SectionHeader";
 import { useSound } from "@/hooks/useSound";
 import { hapticTrigger } from "ios-haptics";
 import { ArrowIndicator } from "../ui/ArrowIndicator";
-
-const projects = [
-  {
-    name: "Ecoaid",
-    description:
-      "Makes recycling worth it for residents and easy to run for barangays.",
-    tags: ["Environment", "PWA"],
-    media: "/projects/ecoaid.png",
-  },
-  {
-    name: "Busina",
-    description:
-      "Live bus locations, seats availability and leave-now alerts for provincial highway commuters.",
-    tags: ["Transport", "PWA"],
-    media: "/projects/busina.png",
-  },
-  {
-    name: "SplitPals",
-    description:
-      "Split a group bill by who ordered what, then send each person their share.",
-    tags: ["Finance", "PWA"],
-    media: "/projects/splitpals.png",
-  },
-];
+import { projects } from "@/lib/projects";
+import Link from "next/link";
 
 export const ProjectsSection = ({ id }) => {
   const { playHover, playPress } = useSound();
@@ -37,37 +15,54 @@ export const ProjectsSection = ({ id }) => {
       <SectionHeader
         sectionName={"Projects"}
         subtitle={"Things I've shipped for problems people actually have."}
+        action="/projects"
+        actionLabel="All projects"
       />
       <div className="flex flex-col w-full">
-        {projects.map((project) => (
-          <button
+        {projects.slice(0, 3).map((project) => (
+          <Link
             key={project.name}
-            className="flex flex-col md:flex-row gap-3.5 md:gap-5 w-full pb-4 border-b border-line-soft group pt-6 hover:cursor-pointer"
+            className="flex flex-col md:flex-row md:items-center gap-3.5 md:gap-5 w-full pb-4 border-b border-line-soft group pt-6 hover:cursor-pointer"
             onPointerEnter={playHover}
             onPointerDown={playPress}
             ref={hapticTrigger}
+            href={`/projects/${project.slug}`}
           >
-            <div className="relative min-w-full border border-line overflow-hidden rounded-lg h-60 md:h-25 md:max-w-48 md:min-w-48">
-              <Image
-                src={project.media}
-                alt={project.name}
-                fill
-                loading="eager"
-                className="object-cover transform group-hover:scale-105 transition-all ease-gentle duration-200 group-focus-visible:scale-105"
-              />
-            </div>
-            <div className="flex flex-col gap-1 md:flex-1 items-start">
-              <div className="text-muted font-mono text-[11px] uppercase">
-                {project.tags.join(" · ")}
+            <div
+              className={`border border-line px-6 pt-6 rounded-lg overflow-hidden md:grayscale group-hover:grayscale-0 group-focus-visible:grayscale-0 transition-all ease-gentle duration-200 ${project.background}`}
+            >
+              <div className="relative min-w-full rounded-t-lg h-60 md:h-35 md:max-w-60 md:min-w-60">
+                <Image
+                  src={project.media}
+                  alt={project.name}
+                  fill
+                  loading="eager"
+                  className="object-top object-cover transform group-hover:scale-105 transition-all ease-gentle duration-200 group-focus-visible:scale-105 rounded-t-lg"
+                />
               </div>
-              <h4 className="font-semibold flex items-center text-[18px]">
-                {project.name} <ArrowIndicator />
-              </h4>
-              <p className="text-muted text-[14px] text-start">
-                {project.description}
-              </p>
             </div>
-          </button>
+            <div className="flex flex-col gap-3 md:flex-1 items-start">
+              <div className="flex flex-col gap-1 items-start">
+                <div className="flex items-center md:items-start justify-between flex-row-reverse md:flex-col w-full gap-1">
+                  <div className="text-muted font-mono text-[11px] flex gap-3">
+                    {project.tags.map((tag, index) => (
+                      <span key={index}>{tag}</span>
+                    ))}
+                  </div>
+                  <h4 className="font-semibold flex items-center gap-1">
+                    <p className="text-[18px]">{project.name}</p>
+                    <ArrowIndicator className="block md:hidden" />
+                  </h4>
+                </div>
+                <p className="text-muted text-[14px] text-start">
+                  {project.description}
+                </p>
+              </div>
+              <div className="text-muted text-[14px] text-start group-hover:text-text md:flex items-center ease-gentle duration-200 transition-colors hidden gap-1">
+                Read case study <ArrowIndicator />{" "}
+              </div>
+            </div>
+          </Link>
         ))}
       </div>
     </section>

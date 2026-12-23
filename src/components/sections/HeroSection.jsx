@@ -11,6 +11,7 @@ import {
 } from "@phosphor-icons/react/ssr";
 import { useSound } from "@/hooks/useSound";
 import { hapticTrigger } from "ios-haptics";
+import Link from "next/link"
 
 const links = [
   {
@@ -101,12 +102,13 @@ export const HeroSection = ({ id }) => {
         </div>
       </div>
       {/* Latest work */}
-      <div
+      <Link
         data-intro
         className="relative overflow-hidden grid grid-cols-3 w-full bg-linear-to-b from-[#14532D] to-[#092517] rounded-lg border border-white/10 group hover:-translate-y-1 transform transition-all ease-gentle duration-200 active:scale-95 hover:cursor-pointer h-auto"
         onPointerEnter={playHover}
         onPointerDown={playPress}
         ref={hapticTrigger}
+        href={"/projects/ecoaid"}
       >
         <div className="py-3 px-4 flex flex-col gap-1 w-full md:col-span-2 col-span-3">
           <div className="flex items-center justify-between">
@@ -135,7 +137,7 @@ export const HeroSection = ({ id }) => {
             loading="eager"
           />
         </div>
-      </div>
+      </Link>
     </section>
   );
 };
