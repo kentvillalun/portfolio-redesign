@@ -48,7 +48,7 @@ export const Footer = () => {
             <Link
               key={item.label}
               href={item.href}
-              className="text-[13px] text-muted hover:text-text transition-colors ease-out duration-150"
+              className="text-[13px] text-muted hover:text-text transition-colors ease-gentle duration-200"
               onPointerEnter={playHover}
               onPointerDown={playPress}
               ref={hapticTrigger}
@@ -76,7 +76,7 @@ export const Footer = () => {
               onPointerEnter={playHover}
               onPointerDown={playPress}
               ref={hapticTrigger}
-              className="flex h-8 w-8 items-center justify-center rounded-lg border border-line hover:bg-surface transition-colors ease-out duration-200 focus-visible:ring-2 focus-visible:ring-text"
+              className="flex h-8 w-8 items-center justify-center rounded-lg border border-line hover:bg-surface/50 transition-colors ease-gentle duration-200 focus-visible:ring-2 focus-visible:ring-text"
             >
               <link.icon size={16} />
             </a>
@@ -84,7 +84,7 @@ export const Footer = () => {
         </div>
         <button
           type="button"
-          className="flex items-center gap-1 text-[13px] text-muted hover:text-text transition-colors ease-out duration-150 hover:cursor-pointer"
+          className="flex items-center gap-1 text-[13px] text-muted hover:text-text transition-colors ease-gentle duration-200 hover:cursor-pointer"
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           onPointerEnter={playHover}
           onPointerDown={playPress}

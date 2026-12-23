@@ -9,7 +9,7 @@ import { hapticTrigger } from "ios-haptics";
 const EMAIL = "villalunkent03@gmail.com";
 
 const actionClass =
-  "text-[13px] md:text-muted text-text hover:text-text transition-colors items-center ease-out duration-200 flex flex-row gap-1 hover:cursor-pointer";
+  "text-[13px] md:text-muted text-text hover:text-text transition-colors items-center ease-gentle duration-200 flex flex-row gap-1 hover:cursor-pointer";
 
 const rows = [
   {

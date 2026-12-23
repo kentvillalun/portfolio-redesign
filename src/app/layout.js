@@ -26,7 +26,7 @@ const sourceSerif = Source_Serif_4({
 const introScript = `try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches){var r=document.documentElement;r.classList.add("intro-pending");setTimeout(function(){r.classList.remove("intro-pending")},10000)}}catch(e){}`;
 
 export const metadata = {
-  title: "Kent Villalun — Full-Stack Developer",
+  title: "Full-Stack Developer: Kent Villalun",
   description:
     "Full-stack developer building web apps meant to be used, not just submitted. See my projects and writings.",
 };

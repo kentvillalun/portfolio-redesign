@@ -141,7 +141,7 @@ export const StacksSection = ({ id }) => {
             </h4>
             <div className="flex flex-row gap-5 flex-wrap gap-y-2">
               {skill.techStack.map((item) => (
-                <div className="flex flex-row gap-2 items-center md:text-muted md:hover:text-text transition-colors ease-out duration-200" key={item.name} onPointerEnter={playHover}>
+                <div className="flex flex-row gap-2 items-center md:text-muted md:hover:text-text transition-colors ease-gentle duration-200" key={item.name} onPointerEnter={playHover}>
                   {item.icon && <item.icon size={15} />}
                   <span className="text-[14px]">{item.name}</span>
                   {item.learning && (

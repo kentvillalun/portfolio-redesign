@@ -34,7 +34,7 @@ export const Sidebar = () => {
     >
       <div>
         <Link
-          className="text-[15px] font-semibold text-text hover:text-muted transition-colors ease-out duration-200"
+          className="text-[15px] font-semibold text-text hover:text-muted transition-colors ease-gentle duration-200"
           href={"/#home"}
           onPointerDown={playPress}
           onPointerEnter={playHover}
@@ -53,7 +53,7 @@ export const Sidebar = () => {
             <Link
               key={item.label}
               href={item.href}
-              className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-[14px] text-muted transition-colors duration-150 ease-out hover:text-text"
+              className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-[14px] text-muted transition-colors duration-200 ease-gentle hover:text-text"
               onPointerEnter={playHover}
               onPointerDown={playPress}
               ref={hapticTrigger}
@@ -65,7 +65,7 @@ export const Sidebar = () => {
 
           <Link
             href="/about"
-            className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-[14px] text-muted transition-colors duration-150 ease-out hover:text-text mt-2.5`}
+            className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-[14px] text-muted transition-colors duration-200 ease-gentle hover:text-text mt-2.5`}
             onPointerEnter={playHover}
             onPointerDown={playPress}
             ref={hapticTrigger}
@@ -80,7 +80,7 @@ export const Sidebar = () => {
           href="/resume.pdf"
           target="_blank"
           download
-          className="btn-resume transform hover:-translate-y-0.5 transition-all ease-in-out duration-200"
+          className="btn-resume transform hover:-translate-y-0.5 transition-all ease-gentle duration-200"
           onPointerEnter={playHover}
           onPointerDown={playPress}
           ref={hapticTrigger}
@@ -93,7 +93,7 @@ export const Sidebar = () => {
             <div key={link.label} className="contents">
               <a
                 href={link.href}
-                className="text-muted hover:text-text transition-all ease-out duration-200 flex flex-row gap-1 items-center"
+                className="text-muted hover:text-text transition-all ease-gentle duration-200 flex flex-row gap-1 items-center"
                 target="_blank"
                 onPointerEnter={playHover}
                 onPointerDown={playPress}
@@ -109,7 +109,7 @@ export const Sidebar = () => {
         <div className="flex flex-row gap-2">
           <button
             type="button"
-            className="flex w-full items-center gap-2.5 rounded-lg border border-line px-3 py-2 text-[13px] hover:bg-surface hover:cursor-pointer transition-colors ease-out duration-200 group"
+            className="flex w-full items-center gap-2.5 rounded-lg border border-line px-3 py-2 text-[13px] hover:bg-surface/50 hover:cursor-pointer transition-colors ease-gentle duration-200 group"
             onClick={handleToggleTheme}
             onPointerEnter={playHover}
             onPointerDown={playPress}
@@ -120,11 +120,11 @@ export const Sidebar = () => {
             <span className="font-medium">{current.label}</span>
             <ArrowClockwiseIcon
               size={14}
-              className="ml-auto text-muted group-hover:text-text transition-colors ease-out duration-200"
+              className="ml-auto text-muted group-hover:text-text transition-colors ease-gentle duration-200"
             />
           </button>
           <button
-            className="rounded-lg border border-line px-2.5 hover:cursor-pointer hover:bg-surface transition-colors ease-out duration-200 text-muted hover:text-text"
+            className="rounded-lg border border-line px-2.5 hover:cursor-pointer hover:bg-surface/50 transition-colors ease-gentle duration-200 text-muted hover:text-text"
             onClick={toggleSound}
             aria-label="Toggle theme"
             onPointerEnter={playHover}

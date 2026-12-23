@@ -31,7 +31,7 @@ export const SectionHeader = ({
 
         {isAction && (
           <Link
-            className="flex items-center text-[13px] gap-1 text-muted hover:text-text transition-all ease-in-out duration-150 hover:cursor-pointer"
+            className="flex items-center text-[13px] gap-1 text-muted hover:text-text transition-all ease-gentle duration-200 hover:cursor-pointer"
             href={action}
             target={isExternal ? "_blank" : undefined}
             onPointerEnter={playHover}

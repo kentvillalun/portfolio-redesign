@@ -3,13 +3,14 @@
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { useSound } from "@/hooks/useSound";
-import { RowsIcon, SquaresFourIcon } from "@phosphor-icons/react/dist/ssr";
+import { RowsIcon, SquaresFourIcon, ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
 import { hapticTrigger } from "ios-haptics";
 import { useState } from "react";
 import { writings } from "@/lib/writings";
 import { formatDate } from "@/lib/formatDate";
 import Image from "next/image";
 import Link from "next/link";
+import { ArrowIndicator } from "@/components/ui/ArrowIndicator";
 
 const sorted = [...writings].sort(
   (x, y) => new Date(y.date) - new Date(x.date),
@@ -38,7 +39,7 @@ export default function WritingsPage() {
                 type="button"
                 aria-label="List view"
                 aria-pressed={viewMode === "list"}
-                className={`py-[8.5px] px-[10.5px] hover:cursor-pointer transition-colors ease-out duration-200 ${viewMode === "list" ? "bg-surface/50 text-text" : "text-muted hover:text-text focus-visible:text-text"}`}
+                className={`py-[8.5px] px-[10.5px] hover:cursor-pointer transition-colors ease-gentle duration-200 ${viewMode === "list" ? "bg-surface/50 text-text" : "text-muted hover:text-text focus-visible:text-text"}`}
                 onClick={() => setViewMode("list")}
                 onPointerEnter={playHover}
                 onPointerDown={playPress}
@@ -50,7 +51,7 @@ export default function WritingsPage() {
                 type="button"
                 aria-label="Grid view"
                 aria-pressed={viewMode === "grid"}
-                className={`py-[8.5px] px-[10.5px] hover:cursor-pointer transition-colors ease-out duration-200 ${viewMode === "grid" ? "bg-surface/50 text-text" : "text-muted hover:text-text focus-visible:text-text"}`}
+                className={`py-[8.5px] px-[10.5px] hover:cursor-pointer transition-colors ease-gentle duration-200 ${viewMode === "grid" ? "bg-surface/50 text-text" : "text-muted hover:text-text focus-visible:text-text"}`}
                 onClick={() => setViewMode("grid")}
                 onPointerEnter={playHover}
                 onPointerDown={playPress}
@@ -83,17 +84,17 @@ export default function WritingsPage() {
                     alt=""
                     fill
                     loading="eager"
-                    className="object-cover transform group-hover:scale-105 transition-all ease-out duration-200 group-focus-visible:scale-105"
+                    className="object-cover transform group-hover:scale-105 transition-all ease-gentle duration-200 group-focus-visible:scale-105 grayscale group-hover:grayscale-0 group-focus-visible:grayscale-0"
                   />
                 </div>
                 <div className="flex flex-col gap-1 md:items-start justify-between w-full items-start">
-                  <p className="text-muted font-mono text-[12px] group-hover:text-text transition-colors ease-out duration-200 text-nowrap group-focus-visible:text-text">
+                  <p className="text-muted font-mono text-[12px] text-nowrap">
                     {formatDate(item.date)} · {item.readTime} min read
                   </p>
-                  <h2 className="font-medium text-[15px] text-text text-start underline-offset-[3px] group-hover:underline group-focus-visible:underline">
-                    {item.title}
+                  <h2 className={`font-medium flex items-center gap-1 text-[15px] text-text text-start ${viewMode === 'grid' && "underline-offset-[3px] group-hover:underline transition-all ease-gentle duration-200"}`}>
+                    {item.title} {viewMode === 'list' && <ArrowIndicator />}
                   </h2>
-                  <p className={`text-muted text-[14px] group-hover:text-text transition-all ease-out duration-200 text-start group-focus-visible:text-text hidden md:flex ${viewMode === 'grid' && "md:hidden"}`}>
+                  <p className={`text-muted text-[14px] text-start hidden md:flex ${viewMode === 'grid' && "md:hidden"}`}>
                     {item.excerpt}
                   </p>
                 </div>

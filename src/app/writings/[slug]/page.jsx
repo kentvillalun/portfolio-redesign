@@ -20,7 +20,7 @@ export default async function WritingsDetailedPage({ params }) {
   const { sections } = await import(`@/lib/content/writings/${slug}`);
 
   const hasContents = sections.filter((s) => s.heading).length > 1;
-
+  console.log(nextPost)
   return (
     <div className="pt-10 pb-20 flex flex-col w-full md:gap-10 gap-8">
       <Breadcrumb
@@ -71,10 +71,12 @@ export default async function WritingsDetailedPage({ params }) {
       </div>
 
       <PostNavigation
-        nextButtonLabel={nextPost?.title}
-        nextButtonLink={nextPost ? `/writings/${nextPost.slug}` : ""}
+        title={nextPost?.title}
+        nextLink={nextPost ? `/writings/${nextPost.slug}` : ""}
         rightButtonLabel={"All writings"}
         rightButtonLink="/writings"
+        photoUrl={nextPost.photo}
+        description={nextPost.excerpt}
       />
     </div>
   );

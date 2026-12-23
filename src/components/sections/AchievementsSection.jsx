@@ -5,6 +5,7 @@ import { SectionHeader } from "../ui/SectionHeader";
 import Link from "next/link";
 import { useSound } from "@/hooks/useSound";
 import { hapticTrigger } from "ios-haptics";
+import { ArrowIndicator } from "../ui/ArrowIndicator";
 
 const achievements = [
   {
@@ -33,7 +34,7 @@ export const AchievementsSection = ({ id }) => {
       <div className="flex flex-col pt-2">
         {achievements.map((item) => (
           <div
-            className="flex flex-col gap-1.5  py-4 border-b border-line-soft text-muted items-start w-full"
+            className="flex flex-col gap-1.5 py-4 border-b border-line-soft text-muted items-start w-full"
             key={item.name}
           >
             <div className="flex items-center justify-between w-full">
@@ -43,13 +44,13 @@ export const AchievementsSection = ({ id }) => {
             <p className="text-[14px]">{item.description}</p>
             {item.actionLabel && (
               <Link
-                className="text-[13px] md:text-muted text-text hover:text-text transition-colors items-center ease-out duration-200 flex flex-row gap-1 "
+                className="text-[13px] md:text-muted text-text hover:text-text transition-colors items-center ease-gentle duration-200 flex flex-row gap-1 group "
                 href={"#"}
                 onPointerEnter={playHover}
                 onPointerDown={playPress}
                 ref={hapticTrigger}
               >
-                {item.actionLabel} <ArrowRightIcon />
+                {item.actionLabel} <ArrowIndicator />
               </Link>
             )}
           </div>

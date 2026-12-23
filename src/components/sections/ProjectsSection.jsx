@@ -4,6 +4,7 @@ import Image from "next/image";
 import { SectionHeader } from "../ui/SectionHeader";
 import { useSound } from "@/hooks/useSound";
 import { hapticTrigger } from "ios-haptics";
+import { ArrowIndicator } from "../ui/ArrowIndicator";
 
 const projects = [
   {
@@ -41,7 +42,7 @@ export const ProjectsSection = ({ id }) => {
         {projects.map((project) => (
           <button
             key={project.name}
-            className="flex flex-col md:flex-row gap-3.5 md:gap-5 w-full pb-4 border-b border-line-soft group pt-6 hover:bg-surface/50 transition-colors ease-out duration-200 focus-visible:bg-surface/50"
+            className="flex flex-col md:flex-row gap-3.5 md:gap-5 w-full pb-4 border-b border-line-soft group pt-6 hover:cursor-pointer"
             onPointerEnter={playHover}
             onPointerDown={playPress}
             ref={hapticTrigger}
@@ -52,17 +53,17 @@ export const ProjectsSection = ({ id }) => {
                 alt={project.name}
                 fill
                 loading="eager"
-                className="object-cover transform group-hover:scale-105 transition-all ease-out duration-200 group-focus-visible:scale-105"
+                className="object-cover transform group-hover:scale-105 transition-all ease-gentle duration-200 group-focus-visible:scale-105"
               />
             </div>
             <div className="flex flex-col gap-1 md:flex-1 items-start">
-              <div className="text-muted font-mono text-[11px] uppercase group-hover:text-text transition-all ease-out duration-200 group-focus-visible:text-text">
+              <div className="text-muted font-mono text-[11px] uppercase">
                 {project.tags.join(" · ")}
               </div>
-              <h4 className="font-semibold text-[18px] underline-offset-[3px] group-focus-visible:underline group-hover:underline transition-all ease-out duration-200">
-                {project.name}
+              <h4 className="font-semibold flex items-center text-[18px]">
+                {project.name} <ArrowIndicator />
               </h4>
-              <p className="text-muted text-[14px] text-start group-hover:text-text transition-all ease-out duration-200 group-focus-visible:text-text">
+              <p className="text-muted text-[14px] text-start">
                 {project.description}
               </p>
             </div>

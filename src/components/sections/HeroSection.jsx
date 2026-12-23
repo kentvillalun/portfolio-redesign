@@ -81,7 +81,7 @@ export const HeroSection = ({ id }) => {
                   key={link.label}
                   href={link.href}
                   aria-label={link.label}
-                  className={`flex h-8 items-center justify-center gap-1.5 rounded-lg border border-line hover:bg-surface ${isResume ? "px-2.5" : "w-8"}`}
+                  className={`flex h-8 items-center justify-center gap-1.5 rounded-lg border border-line transition-colors ease-gentle duration-200 hover:bg-surface/50 ${isResume ? "px-2.5" : "w-8"}`}
                   target="_blank"
                   download={isResume}
                   onPointerEnter={playHover}
@@ -103,7 +103,7 @@ export const HeroSection = ({ id }) => {
       {/* Latest work */}
       <div
         data-intro
-        className="relative overflow-hidden grid grid-cols-3 w-full bg-linear-to-b from-[#14532D] to-[#092517] rounded-lg border border-white/10 group hover:-translate-y-1 transform transition-all ease-in-out duration-150 active:scale-95 hover:cursor-pointer h-auto"
+        className="relative overflow-hidden grid grid-cols-3 w-full bg-linear-to-b from-[#14532D] to-[#092517] rounded-lg border border-white/10 group hover:-translate-y-1 transform transition-all ease-gentle duration-200 active:scale-95 hover:cursor-pointer h-auto"
         onPointerEnter={playHover}
         onPointerDown={playPress}
         ref={hapticTrigger}
@@ -126,7 +126,7 @@ export const HeroSection = ({ id }) => {
             barangays.
           </p>
         </div>
-        <div className="absolute right-4.75 top-3 w-45.5 aspect-9/16 transform group-hover:scale-105 group-hover:top-3 transition-all ease-in-out duration-150 hidden md:flex">
+        <div className="absolute right-4.75 top-3 w-45.5 aspect-9/16 transform group-hover:scale-105 group-hover:top-3 transition-all ease-gentle duration-200 hidden md:flex">
           <Image
             src={"/ecoaid-hero.webp"}
             fill

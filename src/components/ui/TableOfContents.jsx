@@ -28,7 +28,7 @@ export const TableOfContents = ({ sections }) => {
               onPointerEnter={playHover}
               onPointerDown={playPress}
               ref={hapticTrigger}
-              className="text-muted text-[14px] underline-offset-[3px] hover:text-text focus-visible:text-text focus-visible:underline transition-colors ease-out duration-200"
+              className="text-muted text-[14px] underline-offset-[3px] hover:text-text focus-visible:text-text focus-visible:underline transition-colors ease-gentle duration-200"
             >
               {s.heading}
             </Link>
