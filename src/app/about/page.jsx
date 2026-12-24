@@ -20,23 +20,23 @@ const about = [
 const images = [
   {
     src: "/carousel/photo-1.webp",
-    alt: "Photo 1",
+    alt: "Presenting Ecoaid on a projector screen, standing at a laptop in a classroom.",
   },
   {
     src: "/carousel/photo-2.webp",
-    alt: "Photo 2",
+    alt: "Working on an orange robotic arm at a table during an IoT build.",
   },
   {
     src: "/carousel/photo-3.webp",
-    alt: "Photo 3",
+    alt: "Breadboard, sensors and jumper wires spread out on a bed while wiring an IoT prototype.",
   },
   {
     src: "/carousel/photo-4.webp",
-    alt: "Photo 4",
+    alt: "Two laptops with code open and three iced drinks on a table during a coding session.",
   },
   {
     src: "/carousel/photo-5.webp",
-    alt: "Photo 5",
+    alt: "Code editor and a mobile app preview open side by side on a monitor in a dark room.",
   },
 ];
 
