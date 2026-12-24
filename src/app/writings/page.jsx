@@ -3,7 +3,11 @@
 import { Breadcrumb } from "@/components/ui/Breadcrumb";
 import { PageHeader } from "@/components/ui/PageHeader";
 import { useSound } from "@/hooks/useSound";
-import { RowsIcon, SquaresFourIcon, ArrowRightIcon } from "@phosphor-icons/react/dist/ssr";
+import {
+  RowsIcon,
+  SquaresFourIcon,
+  ArrowRightIcon,
+} from "@phosphor-icons/react/dist/ssr";
 import { hapticTrigger } from "ios-haptics";
 import { useState } from "react";
 import { writings } from "@/lib/writings";
@@ -72,13 +76,15 @@ export default function WritingsPage() {
             return (
               <Link
                 key={item.slug}
-                className={`flex gap-4 ${(isFirst && viewMode === 'list') ? "pt-6 pb-4" : "py-4"} ${viewMode === "grid" && "py-0!"}  group items-start hover:cursor-pointer ${viewMode === "list" ? "flex-row border-b border-line-soft" : "flex-col pb-0"} `}
+                className={`flex gap-4 ${isFirst && viewMode === "list" ? "pt-6 pb-4" : "py-4"} ${viewMode === "grid" && "py-0!"}  group items-start hover:cursor-pointer ${viewMode === "list" ? "flex-row border-b border-line-soft" : "flex-col pb-0"} `}
                 onPointerEnter={playHover}
                 onPointerDown={playPress}
                 ref={hapticTrigger}
                 href={`/writings/${item.slug}`}
               >
-                <div className={`relative  border border-line overflow-hidden rounded-lg  ${viewMode === 'list' ? "min-w-27 h-18 max-w-27 md:min-w-36 md:max-w-36 md:h-24" : "min-w-full h-34 md:h-40"}`}>
+                <div
+                  className={`relative  border border-line overflow-hidden rounded-lg  ${viewMode === "list" ? "min-w-27 h-18 max-w-27 md:min-w-36 md:max-w-36 md:h-24" : "min-w-full h-34 md:h-40"}`}
+                >
                   <Image
                     src={item.photo}
                     alt=""
@@ -91,10 +97,14 @@ export default function WritingsPage() {
                   <p className="text-muted font-mono text-[12px] text-nowrap">
                     {formatDate(item.date)} · {item.readTime} min read
                   </p>
-                  <h2 className={`font-medium flex items-center gap-1 text-[15px] text-text text-start ${viewMode === 'grid' && "underline-offset-[3px] group-hover:underline transition-all ease-gentle duration-200"}`}>
-                    {item.title} {viewMode === 'list' && <ArrowIndicator />}
+                  <h2
+                    className={`font-medium text-[15px] text-text text-start`}
+                  >
+                    {item.title} <ArrowIndicator className="inline-block" />
                   </h2>
-                  <p className={`text-muted text-[14px] text-start hidden md:flex ${viewMode === 'grid' && "md:hidden"}`}>
+                  <p
+                    className={`text-muted text-[14px] text-start hidden md:flex ${viewMode === "grid" && "md:hidden"}`}
+                  >
                     {item.excerpt}
                   </p>
                 </div>

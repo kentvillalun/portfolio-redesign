@@ -86,6 +86,7 @@ body,
   background-color: var(--bg);
   color: var(--text);
   overscroll-behavior: none;
+  
 }
 
 @layer base {

@@ -53,7 +53,7 @@ export default function ProjectsPage() {
                     <div className="flex items-center justify-between w-full gap-1">
                       <h4 className="font-semibold flex items-center gap-1">
                         <p className="text-[18px]">{project.name}</p>
-                        <ArrowIndicator />
+                        <ArrowIndicator className="ml-0!"/>
                       </h4>
                       <div className="text-muted font-mono text-[11px] flex gap-3">
                         {project.tags.map((tag, index) => (

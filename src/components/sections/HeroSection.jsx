@@ -113,7 +113,7 @@ export const HeroSection = ({ id }) => {
         <div className="py-3 px-4 flex flex-col gap-1 w-full md:col-span-2 col-span-3">
           <div className="flex items-center justify-between">
             <p className="uppercase font-mono text-[12px] text-[#A8C4B3]">
-              Latest Work
+              Featured work
             </p>
             <div className="flex items-center gap-1">
               <p className="font-medium text-[13px] text-[#f4f4f5]">

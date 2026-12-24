@@ -53,7 +53,7 @@ export const WritingsSection = ({ id }) => {
                 {formatDate(latest.date)} · {latest.readTime} min read
               </p>
               <h3 className="font-medium flex items-center gap-1 text-[15px] text-text text-start">
-                {latest.title} <ArrowRightIcon className="opacity-0 transition-all ease-gentle duration-200 group-hover:opacity-100 transform group-hover:translate-x-1 group-active:opacity-100 group-active:translate-x-1" />
+                {latest.title} <ArrowRightIcon className="opacity-0 transition-all ease-gentle duration-200 group-hover:opacity-100 transform group-hover:translate-x-1 group-active:opacity-100 group-active:translate-x-1 inline-block" />
               </h3>
               <p className="text-muted text-[14px] text-start">
                 {latest.excerpt}
@@ -74,8 +74,8 @@ export const WritingsSection = ({ id }) => {
                 <p className="text-muted font-mono text-[12px] text-nowrap">
                   {formatDate(writing.date)} · {writing.readTime} min read
                 </p>
-                <h3 className="font-medium text-[15px] flex items-center gap-1 text-text text-start">
-                  {writing.title} <ArrowRightIcon className="opacity-0 transition-all ease-gentle duration-200 group-hover:opacity-100 transform group-hover:translate-x-1 group-active:opacity-100 group-active:translate-x-1 group-focus-visible:opacity-100 group-focus-visible:translate-x-1" />
+                <h3 className="font-medium text-[15px] text-text ">
+                  {writing.title} <ArrowRightIcon className="opacity-0 transition-all ease-gentle duration-200 group-hover:opacity-100 transform group-hover:translate-x-1 group-active:opacity-100 group-active:translate-x-1 group-focus-visible:opacity-100 group-focus-visible:translate-x-1 inline-block" />
                 </h3>
               </div>
               <p className="text-muted text-[14px] text-start">

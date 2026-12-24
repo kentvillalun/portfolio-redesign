@@ -55,8 +55,8 @@ export const PostNavigation = ({
                   {/* <div className="font-mono uppercase text-muted text-[11px]">
                     Next
                   </div> */}
-                  <div className="font-semibold flex items-center text-[18px] md:group-hover:no-underline group-hover:underline underline-offset-[3px] transition-all duration-200 ease-gentle">
-                    {title} <ArrowIndicator className="hidden md:block" />
+                  <div className="font-semibold text-[18px]">
+                    {title} <ArrowIndicator className="inline-block" />
                   </div>
                   <p className="text-muted text-[14px]">{description}</p>
                 </div>
@@ -114,7 +114,7 @@ export const PostNavigation = ({
                   <div className="flex items-center justify-between w-full gap-1">
                     <h4 className="font-semibold flex items-center gap-1">
                       <p className="text-[18px]">{project.name}</p>
-                      <ArrowIndicator />
+                      <ArrowIndicator className="ml-0!"/>
                     </h4>
                     <div className="text-muted font-mono text-[11px] flex gap-3">
                       {project.tags.map((tag, index) => (

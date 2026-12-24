@@ -49,9 +49,9 @@ export const ProjectsSection = ({ id }) => {
                       <span key={index}>{tag}</span>
                     ))}
                   </div>
-                  <h4 className="font-semibold flex items-center gap-1">
-                    <p className="text-[18px]">{project.name}</p>
-                    <ArrowIndicator className="block md:hidden" />
+                  <h4 className="font-semibold flex items-center gap-1 text-[18px]">
+                    {project.name}
+                    <ArrowIndicator className="ml-0!" />
                   </h4>
                 </div>
                 <p className="text-muted text-[14px] text-start">
