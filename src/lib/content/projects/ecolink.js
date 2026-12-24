@@ -4,7 +4,16 @@ export const content = {
   description:
     "An IoT prototype that reads soil moisture and tracks water flow, with a web dashboard for the readings.",
   stacks: ["ESP32", "Next.js", "Tailwind CSS", "Express", "PostgreSQL", "Prisma"],
-  links: [],
+  links: [
+     {
+      name: "Live link",
+      href: "https://ecolinkapp.vercel.app/",
+    },
+    {
+      name: "GitHub",
+      href: "https://github.com/kentvillalun/ecolink",
+    },
+  ],
   role: "Software developer in a group IoT class project. I built the frontend and backend and wired most of the components, and a teammate wrote the firmware.",
   for: "Small farms that want to use less water.",
   screenshots: [
