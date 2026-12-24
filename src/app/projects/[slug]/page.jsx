@@ -87,10 +87,11 @@ export default async function ProjectDetailedPage({ params }) {
       {content.screenshots && (
         <div className="flex flex-col gap-4">
           <h2 className="font-semibold text-[20px]">What it looks like</h2>
-          <div className="py-3.25 border-t border-line overflow-x-auto flex gap-3 w-full scrollbar-thin">
+          <div className="py-3.25 border-t border-line scroll-smooth overflow-x-auto flex gap-3 w-full scrollbar-thin">
             {content.screenshots.map((s) => (
               <div
                 className={`relative rounded-lg overflow-hidden shrink-0 ${s.landscape ? "w-full" : "w-37.5 md:w-47.5"}`}
+                tabIndex={0}
                 key={s.title}
               >
                 <Image
