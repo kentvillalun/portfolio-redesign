@@ -50,7 +50,7 @@ export default async function WritingsDetailedPage({ params }) {
 
       {hasContents && <TableOfContents sections={sections} />}
 
-      <div className="flex flex-col gap-6 pb-10 border-b border-line">
+      <div className="flex flex-col gap-6">
         {sections.map((s, i) => (
           <div className="flex flex-col gap-3 scroll-mt-30" key={i} id={slugify(s.heading)}>
             {s.heading && (

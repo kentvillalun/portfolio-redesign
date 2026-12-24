@@ -84,7 +84,7 @@ export default function WritingsPage() {
                     alt=""
                     fill
                     loading="eager"
-                    className="object-cover transform group-hover:scale-105 transition-all ease-gentle duration-200 group-focus-visible:scale-105 grayscale group-hover:grayscale-0 group-focus-visible:grayscale-0"
+                    className="object-cover transform group-hover:scale-105 transition-all ease-gentle duration-200 group-focus-visible:scale-105 md:grayscale group-hover:grayscale-0 group-focus-visible:grayscale-0"
                   />
                 </div>
                 <div className="flex flex-col gap-1 md:items-start justify-between w-full items-start">
