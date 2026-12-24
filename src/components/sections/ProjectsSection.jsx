@@ -41,8 +41,8 @@ export const ProjectsSection = ({ id }) => {
                 />
               </div>
             </div>
-            <div className="flex flex-col gap-3 md:flex-1 items-start">
-              <div className="flex flex-col gap-1 items-start">
+            <div className="flex flex-col gap-3 md:flex-1 items-start w-full">
+              <div className="w-full flex flex-col gap-1 items-start">
                 <div className="flex items-center md:items-start justify-between flex-row-reverse md:flex-col w-full gap-1">
                   <div className="text-muted font-mono text-[11px] flex gap-3">
                     {project.tags.map((tag, index) => (
@@ -51,7 +51,7 @@ export const ProjectsSection = ({ id }) => {
                   </div>
                   <h4 className="font-semibold flex items-center gap-1 text-[18px]">
                     {project.name}
-                    <ArrowIndicator className="ml-0!" />
+                    <ArrowIndicator className="ml-0! md:hidden block" />
                   </h4>
                 </div>
                 <p className="text-muted text-[14px] text-start">
