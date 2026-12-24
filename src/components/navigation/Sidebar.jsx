@@ -2,15 +2,17 @@
 
 import {
   ArrowClockwiseIcon,
+  ArrowRightIcon,
   ArrowUpRightIcon,
   SpeakerSimpleXIcon,
   SpeakerSimpleHighIcon,
 } from "@phosphor-icons/react/ssr";
 import Link from "next/link";
 import { useThemeCycle } from "@/hooks/useThemeCycle";
-import { homeItems } from "@/lib/navItems";
+import { homeItems, pageItems } from "@/lib/navItems";
 import { useSound } from "@/hooks/useSound";
 import { hapticTrigger } from "ios-haptics";
+import { usePathname } from "next/navigation";
 
 const about = { name: "Kent Villalun", role: "Full-Stack Developer" };
 
@@ -27,6 +29,8 @@ export const Sidebar = () => {
 
   const { playHover, playPress, toggleSound, sound } = useSound();
   const SoundIcon = sound ? SpeakerSimpleHighIcon : SpeakerSimpleXIcon;
+
+  const pathname = usePathname();
   return (
     <div
       data-intro-chrome
@@ -46,32 +50,45 @@ export const Sidebar = () => {
 
         <nav aria-label="Main" className="mt-8 flex flex-col gap-1">
           <p className="font-mono text-[11px] uppercase tracking-[0.08em] text-muted">
-            Portfolio
+            Sections
           </p>
 
-          {homeItems.map((item) => (
-            <Link
-              key={item.label}
-              href={item.href}
-              className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-[14px] text-muted transition-colors duration-200 ease-gentle hover:text-text"
-              onPointerEnter={playHover}
-              onPointerDown={playPress}
-              ref={hapticTrigger}
-            >
-              <item.icon size={16} />
-              {item.label}
-            </Link>
-          ))}
+          {homeItems.map((item) => {
+            return (
+              <Link
+                key={item.label}
+                href={item.href}
+                className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-[14px] text-muted transition-colors duration-200 ease-gentle hover:text-text"
+                onPointerEnter={playHover}
+                onPointerDown={playPress}
+                ref={hapticTrigger}
+              >
+                <item.icon size={16} />
+                {item.label}
+              </Link>
+            );
+          })}
 
-          <Link
-            href="/about"
-            className={`flex items-center gap-2.5 rounded-lg px-3 py-2 text-[14px] text-muted transition-colors duration-200 ease-gentle hover:text-text mt-2.5`}
-            onPointerEnter={playHover}
-            onPointerDown={playPress}
-            ref={hapticTrigger}
-          >
-            About me
-          </Link>
+          <div className="mt-2.5 flex flex-col">
+            {pageItems.map((item) => {
+              const isActive =
+                pathname === item.href || pathname.startsWith(`${item.href}/`);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={isActive ? "page" : undefined}
+                  className={`flex items-center gap-1.5 rounded-lg px-3 py-2 text-[14px] transition-colors duration-200 ease-gentle hover:text-text ${isActive ? "font-medium text-text" : "text-muted"}`}
+                  onPointerEnter={playHover}
+                  onPointerDown={playPress}
+                  ref={hapticTrigger}
+                >
+                  {item.label}
+                  {/* <ArrowRightIcon size={14} /> */}
+                </Link>
+              );
+            })}
+          </div>
         </nav>
       </div>
 

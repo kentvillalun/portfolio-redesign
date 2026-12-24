@@ -87,7 +87,7 @@ export default function AboutPage() {
         />
 
         <div className="relative px-12">
-          <Carousel_002 images={images} showPagination={true} showNavigation />
+          <Carousel_002 images={images} showPagination={true} showNavigation autoplay />
         </div>
 
         <div className="flex flex-col gap-6">
@@ -116,7 +116,7 @@ export default function AboutPage() {
           <div className="py-3 px-4 flex flex-col gap-1 w-full md:col-span-2 col-span-3">
             <div className="flex items-center justify-between">
               <p className="uppercase font-mono text-[12px] text-[#A8C4B3]">
-                Featured work
+                Featured project
               </p>
               <div className="flex items-center gap-1">
                 <p className="font-medium text-[13px] text-[#f4f4f5]">
@@ -194,21 +194,21 @@ export default function AboutPage() {
 
           <div className="flex flex-col gap-1.5">
             {process.map((p, i) => (
-              <div className="text-[14px] flex items-center gap-2" key={i}>
-                <span className="text-text font-semibold">{p.name}</span>
+              <div className="text-[14px]" key={i}>
+                <span className="text-text font-semibold">{p.name} </span>
                 <span className="text-muted">{p.description}</span>
               </div>
             ))}
           </div>
 
-          <div className="flex items-center justify-between">
-            <p className="text-[15px]">
+          <div className="flex items-center justify-between gap-6">
+            <p className="text-[15px] ">
               Have a project in mind? Tell me what you need.
             </p>
             <Link
               href={"mailto:villalunkent03@gmail.com"}
               target="_blank"
-              className="text-muted text-[15px] group flex items-center hover:text-text transition-colors duration-200 ease-gentle"
+              className="text-muted text-[15px] group flex items-center hover:text-text transition-colors duration-200 ease-gentle text-nowrap"
               onPointerEnter={playHover}
               onPointerDown={playPress}
             >

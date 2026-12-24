@@ -1,13 +1,15 @@
 "use client";
 
 import { useThemeCycle } from "@/hooks/useThemeCycle";
-import { homeItems } from "@/lib/navItems";
+import { homeItems, pageItems } from "@/lib/navItems";
 import { AnimatePresence } from "framer-motion";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import {
   ArrowClockwiseIcon,
+  ArrowRightIcon,
   SpeakerSimpleXIcon,
   SpeakerSimpleHighIcon,
 } from "@phosphor-icons/react/dist/ssr";
@@ -33,6 +35,7 @@ export const MobileHeader = () => {
     start: "bottom-center",
   });
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const pathname = usePathname();
   const {
     playHover,
     playPress,
@@ -128,17 +131,27 @@ export const MobileHeader = () => {
                     {row.label}
                   </MotionLink>
                 ))}
-                <MotionLink
-                  href={"/about"}
-                  className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-[14px] text-muted transition-colors duration-150 ease-out hover:text-text"
-                  variants={item}
-                  onClick={() => setIsMenuOpen(false)}
-                  onPointerEnter={playHover}
-                  onPointerDown={playPress}
-                  ref={hapticTrigger}
-                >
-                  About me
-                </MotionLink>
+                {pageItems.map((page) => {
+                  const isActive =
+                    pathname === page.href ||
+                    pathname.startsWith(`${page.href}/`);
+                  return (
+                    <MotionLink
+                      key={page.href}
+                      href={page.href}
+                      aria-current={isActive ? "page" : undefined}
+                      className={`flex items-center gap-1.5 rounded-lg px-3 py-2 text-[14px] transition-colors duration-150 ease-out hover:text-text ${isActive ? "font-medium text-text" : "text-muted"}`}
+                      variants={item}
+                      onClick={() => setIsMenuOpen(false)}
+                      onPointerEnter={playHover}
+                      onPointerDown={playPress}
+                      ref={hapticTrigger}
+                    >
+                      {page.label}
+                      {/* <ArrowRightIcon size={14} /> */}
+                    </MotionLink>
+                  );
+                })}
                 <motion.a
                   className="flex items-center gap-2.5 rounded-lg px-3 py-2 text-[14px] text-muted transition-colors duration-150 ease-out hover:text-text"
                   download

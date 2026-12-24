@@ -17,3 +17,9 @@ export const homeItems = [
   { icon: GithubLogoIcon, label: "GitHub", href: "/#github" },
   { icon: EnvelopeSimpleIcon, label: "Contact", href: "/#contact" },
 ];
+
+export const pageItems = [
+  { label: "About me", href: "/about" },
+  { label: "All projects", href: "/projects" },
+  { label: "All writings", href: "/writings" },
+];

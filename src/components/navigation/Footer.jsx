@@ -8,11 +8,11 @@ import {
   ArrowUpIcon,
 } from "@phosphor-icons/react/ssr";
 import Link from "next/link";
-import { homeItems } from "@/lib/navItems";
+import { homeItems, pageItems } from "@/lib/navItems";
 import { useSound } from "@/hooks/useSound";
 import { hapticTrigger } from "ios-haptics";
 
-const navLinks = [...homeItems, { label: "About me", href: "/about" }];
+const navLinks = [...homeItems, ...pageItems];
 
 const links = [
   {

@@ -108,8 +108,8 @@ const Carousel_002 = ({
         autoplay={
           autoplay
             ? {
-                delay: 1000,
-                disableOnInteraction: false,
+                delay: 5000,
+                disableOnInteraction: true,
               }
             : false
         }
