@@ -124,7 +124,7 @@ const skills = [
 export const StacksSection = ({ id }) => {
   const { playHover } = useSound()
   return (
-    <section className="flex flex-col pt-25 md:pt-20" id={id}>
+    <section className="flex flex-col pt-25 md:pt-20 scroll-mt-12 md:scroll-mt-0" id={id}>
       <SectionHeader
         isAction={false}
         sectionName={"Stack"}

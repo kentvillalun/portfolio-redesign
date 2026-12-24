@@ -6,6 +6,7 @@ import { MobileHeader } from "@/components/navigation/MobileHeader";
 import { Footer } from "@/components/navigation/Footer";
 import DotBackground from "@/components/ui/DotBackground";
 import PageIntro from "@/components/ui/PageIntro";
+import ScrollToTop from "@/components/ScrollToTop";
 import { SoundProvider } from "@/components/SoundProvider";
 
 const geistSans = Geist({
@@ -43,6 +44,7 @@ export default function RootLayout({ children }) {
       </head>
       <body className="min-h-full flex flex-col md:flex-row">
         <PageIntro />
+        <ScrollToTop />
         <SoundProvider>
           <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
             <aside className="hidden md:block sticky top-0 h-svh shrink-0">

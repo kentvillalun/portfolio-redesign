@@ -11,7 +11,7 @@ import Link from "next/link";
 export const ProjectsSection = ({ id }) => {
   const { playHover, playPress } = useSound();
   return (
-    <section id={id} className="flex flex-col pt-25 md:pt-20">
+    <section id={id} className="flex flex-col pt-25 md:pt-20 scroll-mt-12 md:scroll-mt-0">
       <SectionHeader
         sectionName={"Projects"}
         subtitle={"Things I've shipped for problems people actually have."}

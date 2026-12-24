@@ -9,9 +9,11 @@ export const ProjectsLinks = ({ links }) => {
 
   return (
     <div className="flex flex-col gap-2 pb-7 border-b border-line w-full">
-      <p className="text-[14px]">Want to see it for yourself?</p>
+      {links?.length > 0 && (
+        <p className="text-[14px]">Want to see it for yourself?</p>
+      )}
       <div className="flex items-center gap-5">
-        {links.map((l) => (
+        {links?.map((l) => (
           <Link
             href={l.href}
             key={l.name}

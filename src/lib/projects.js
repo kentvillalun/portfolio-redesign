@@ -29,6 +29,15 @@ export const projects = [
     slug: "splitpals",
   },
   {
+    name: "EcoLink",
+    description:
+      "IoT prototype that reads soil moisture and tracks water flow, with a web dashboard for the readings.",
+    tags: ["Agriculture", "IoT"],
+    media: "/projects/ecolink.png",
+    background: "bg-[#d3e2c3]",
+    slug: "ecolink",
+  },
+  {
     name: "SJF Scheduling Simulator",
     description:
       "CPU scheduling simulator that draws the Gantt chart and shows the math behind each average.",
